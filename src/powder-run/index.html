@@ -205,6 +205,7 @@
   .card th.num { text-align: right; }
   .card .standings .me td { color: #ffd84f; opacity: 1; font-weight: 600; }
   .card .buttons { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+  .card .save-img { color: #8fc3ff; font-size: 0.85rem; }
   kbd {
     font-family: inherit; font-size: 0.8em;
     padding: 0.05rem 0.35rem; border: 1px solid #2a2f3a; border-radius: 4px; background: #0f1115;
@@ -7689,6 +7690,10 @@ function showResults() {
     place: standings().indexOf(me) + 1, riders: riders.length, mode: net.role ? "lobby" : "solo", level: levelId,
   });
   result = { bonus, total, isBest, rank };
+  // Draw the score card now, so Share can hand it over straight from the click
+  // (some browsers only open the share sheet right after a tap).
+  const r = result;
+  scoreCardBlob(shareSummary()).then((b) => { r.card = new File([b], shareFileName(), { type: "image/png" }); });
   renderResults();
   closeMenu();
   panel.classList.remove("hidden");
@@ -7705,6 +7710,8 @@ function renderResults() {
   const actions = !net.role ? '<button id="go">Ride again</button><button id="leave" class="secondary">Menu</button>'
     : net.role === "host" ? '<button id="go">Race again</button><button id="leave" class="secondary">Leave lobby</button>'
     : '<button id="leave" class="secondary">Leave lobby</button>';
+  const share = result.share === "copied" ? "Copied!" : result.share === "failed" ? "Couldn't share" : "Share score";
+  const saveImg = result.imageUrl ? `<p><a class="save-img" href="${result.imageUrl}" download="${esc(shareFileName())}">Save score card image</a></p>` : "";
   card.innerHTML = `
     <h1>${ordinal(order.indexOf(me) + 1).toUpperCase()} PLACE</h1>
     <table>
@@ -7720,9 +7727,102 @@ function renderResults() {
       : rank ? `<span class="new">#${rank} on your high scores</span> · Best: ${fmt(best)}`
       : `Best: ${fmt(best)}`}</p>
     ${net.role === "client" ? "<p>Waiting for the host to start the next race…</p>" : ""}
-    <div class="buttons">${actions}</div>`;
+    <div class="buttons">${actions}<button id="share" class="secondary">${share}</button></div>
+    ${saveImg}`;
   $("go")?.addEventListener("click", requestRestart);
   $("leave")?.addEventListener("click", () => leaveLobby());
+  $("share").addEventListener("click", shareScore);
+}
+
+// Sharing your score: a score card image (course, score, place, time, date and
+// the course map) plus a line of text and a link to the game. Where the
+// browser can share files (phones, and Windows and macOS share sheets), the
+// image goes too; where it can only share text, just the text; and where it
+// can't share at all, the text is copied and the image offered to save.
+function shareSummary() {
+  const place = standings().indexOf(me) + 1;
+  return {
+    course: level.name, total: result.total, place, riders: riders.length,
+    time: fmtRaceTime(me.finishTime), tricks: me.trickScore, bonus: result.bonus,
+    date: new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }),
+    url: `${location.origin}${location.pathname}`,
+  };
+}
+const shareFileName = () => `powder-run-${levelId}-${result.total}.png`;
+function shareText(s) {
+  return `I scored ${fmt(s.total)} on ${s.course} in Powder Run! ${ordinal(s.place)} of ${s.riders} · ${s.time} · ${fmt(s.tricks)} trick points · ${s.date}`;
+}
+async function shareScore() {
+  const s = shareSummary(), text = shareText(s);
+  const file = result.card || new File([await scoreCardBlob(s)], shareFileName(), { type: "image/png" });
+  try {
+    if (navigator.canShare?.({ files: [file] })) return void (await navigator.share({ files: [file], title: "Powder Run", text: `${text}\n${s.url}` }));
+    if (navigator.share) return void (await navigator.share({ title: "Powder Run", text, url: s.url }));
+  } catch (e) {
+    if (e.name === "AbortError") return; // closed the share sheet
+  }
+  // No share sheet: copy the text and offer the image to save.
+  if (result.imageUrl) URL.revokeObjectURL(result.imageUrl);
+  result.imageUrl = URL.createObjectURL(file);
+  try { await navigator.clipboard.writeText(`${text}\n${s.url}`); result.share = "copied"; } catch { result.share = "failed"; }
+  renderResults();
+}
+
+// The score card: 1200 x 630, the size link previews and social posts use.
+function scoreCardBlob(s) {
+  const W = 1200, H = 630, c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const g = c.getContext("2d");
+  const bg = g.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, "#1d3b73"); bg.addColorStop(0.6, "#0d1a36"); bg.addColorStop(1, "#070c18");
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const text = (str, x, y, font, color, align = "left") => {
+    g.font = font; g.fillStyle = color; g.textAlign = align; g.textBaseline = "alphabetic"; g.fillText(str, x, y);
+  };
+  // Title, as on the title screen: chrome-blue italic letters.
+  const chrome = g.createLinearGradient(0, 40, 0, 120);
+  chrome.addColorStop(0, "#ffffff"); chrome.addColorStop(0.45, "#dff1ff"); chrome.addColorStop(0.55, "#6fb6ff"); chrome.addColorStop(1, "#1d4fb0");
+  g.save(); g.transform(1, 0, -0.18, 1, 20, 0);
+  g.lineWidth = 6; g.strokeStyle = "#0b1a3d"; g.font = "italic 900 86px system-ui, sans-serif";
+  g.strokeText("POWDER RUN", 70, 120); text("POWDER RUN", 70, 120, g.font, chrome);
+  g.restore();
+  g.fillStyle = "#ff5a35"; g.fillRect(80, 142, 330, 40);
+  text("SNOWBOARDING", 245, 171, "italic 800 24px system-ui, sans-serif", "#fff", "center");
+
+  text(s.course.toUpperCase(), 80, 250, "800 40px system-ui, sans-serif", "#cfe2ff");
+  text(fmt(s.total), 80, 360, "italic 900 120px system-ui, sans-serif", "#ffd84f");
+  text("POINTS", 86, 398, "800 24px system-ui, sans-serif", "#ffd84f");
+  const rows = [["PLACE", `${ordinal(s.place)} of ${s.riders}`], ["TIME", s.time], ["TRICKS", fmt(s.tricks)], ["TIME BONUS", fmt(s.bonus)]];
+  rows.forEach(([k, v], i) => {
+    const x = 80 + (i % 2) * 330, y = 452 + Math.floor(i / 2) * 64;
+    text(k, x, y, "700 20px system-ui, sans-serif", "rgba(207, 226, 255, 0.65)");
+    text(v, x, y + 32, "800 30px system-ui, sans-serif", "#fff");
+  });
+  text(s.date, W - 60, H - 40, "700 22px system-ui, sans-serif", "rgba(207, 226, 255, 0.75)", "right");
+  text(s.url.replace(/^https?:\/\//, ""), 80, H - 40, "600 20px system-ui, sans-serif", "rgba(207, 226, 255, 0.55)");
+
+  // The course map, as in the race: the run from S at the bottom to G at the top.
+  const mx = 800, my = 60, mw = 300, mh = 470;
+  g.fillStyle = "rgba(255, 255, 255, 0.06)";
+  g.beginPath(); g.roundRect(mx, my, mw, mh, 18); g.fill();
+  if (mapPath) {
+    const px = (p) => mx + 40 + p.x * (mw - 80), py = (t) => my + mh - 40 - t * (mh - 80);
+    g.lineCap = g.lineJoin = "round";
+    for (const [width, color] of [[14, "#0b3a35"], [8, "#21b39d"]]) {
+      g.beginPath();
+      mapPath.forEach((p, i) => { const t = i / (mapPath.length - 1); i ? g.lineTo(px(p), py(t)) : g.moveTo(px(p), py(t)); });
+      g.lineWidth = width; g.strokeStyle = color; g.stroke();
+    }
+    const disc = (p, t, label) => {
+      g.beginPath(); g.arc(px(p), py(t), 17, 0, Math.PI * 2);
+      g.fillStyle = "#1a9c88"; g.fill(); g.lineWidth = 3; g.strokeStyle = "#0b2520"; g.stroke();
+      g.font = "italic 900 20px system-ui, sans-serif"; g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillText(label, px(p), py(t) + 1);
+    };
+    disc(mapPath[0], 0, "S");
+    disc(mapPath[mapPath.length - 1], 1, "G");
+  }
+  return new Promise((done) => c.toBlob(done, "image/png"));
 }
 
 function toggleMute() {

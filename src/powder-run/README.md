@@ -294,7 +294,9 @@ A grind scores 150 plus 250 a second (up to four seconds), times the trick's mul
 
 ## High scores
 
-Each time you finish a race, solo or in a lobby, the run is saved to your high scores. **High scores** on the main menu lists your 10 best across all courses, each with its score, time, finishing place, whether it was in a lobby, the course, and the date and time you set it. The results screen tells you when a run makes the list. Each course also keeps its own best score, which the course picker shows. **Clear history** empties the list and every course's best after a second click to confirm.
+Each time you finish a race, solo or in a lobby, the run is saved to your high scores. **High scores** on the main menu lists your 10 best across all courses, each with its score, time, finishing place, whether it was in a lobby, the course, and the date and time you set it. The results screen tells you when a run makes the list.
+
+**Share score** on the results screen shares a score card: an image with the course, your score, place, time, trick points, time bonus, the date and the course map, along with a line of text and a link to the game. On phones and on Windows and macOS it opens the share sheet with the image attached (or just the text, where a browser can't share images). Where there's no share sheet, it copies the text and link instead, and offers the image to save. Each course also keeps its own best score, which the course picker shows. **Clear history** empties the list and every course's best after a second click to confirm.
 
 High scores are stored only in this browser, so they don't follow you to other browsers or devices, and clearing the site's data removes them.
 
