@@ -4,7 +4,7 @@ A collection of small games for the browser. Each game is a self-contained folde
 
 To play them from a local web server instead, run `npm run serve` and go to http://localhost:8137/. It serves `src/` with caching off, so a reload always picks up your latest edit; `npm run serve:dist` serves the minified build on port 8140.
 
-When the site is published to GitHub Pages, each page is minified first to make it smaller to download. To build the minified copy locally, into `dist/`:
+When the site is published to GitHub Pages, each page is minified first to make it smaller to download, and stamped with the build date and commit (shown at the bottom of Powder Run's title screen; any element with a `data-build` attribute gets it, and says "Development build" when run straight from `src/`). To build the minified copy locally, into `dist/`:
 
 ```
 npm install

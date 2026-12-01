@@ -373,6 +373,10 @@
     animation: blink 1.4s ease-in-out infinite;
   }
   #title .foot { align-self: center; font-size: 0.8rem; opacity: 0.85; color: #fff; text-shadow: 0 1px 6px rgba(0, 20, 60, 0.8); text-align: center; }
+  #title .build {
+    align-self: center; margin-top: -0.3rem; font-size: 0.68rem; letter-spacing: 0.08em; opacity: 0.6;
+    color: #fff; text-shadow: 0 1px 6px rgba(0, 20, 60, 0.8); font-variant-numeric: tabular-nums;
+  }
   @keyframes blink { 50% { opacity: 0.25; } }
   .tap-only { display: none; }
 
@@ -550,6 +554,8 @@
   </div>
   <div class="press"><span class="keys-only">Press any key</span><span class="tap-only">Tap the screen</span></div>
   <div class="foot">Ten courses · Spins, flips and grabs · Race bots or friends</div>
+  <!-- The build script stamps this with the build date and commit (see scripts/build.mjs). -->
+  <div class="build" data-build>Development build</div>
 </div>
 
 <script type="module">
