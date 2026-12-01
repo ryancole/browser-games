@@ -1696,10 +1696,11 @@ function lockRail(r, hit) {
     const q = wrapAngle(rel * 2) / 2; // how far off lined up, either way round
     if (Math.abs(Math.abs(q) - Math.PI / 2) < 0.6) slide = q > 0 ? "board" : "lip";
     r.sw = Math.abs(rel) > Math.PI / 2 && !slide;
-    const airTime = r.airTime, spin = r.spin, flip = r.flip, grabTime = r.grabTime, grabName = r.grabName, grabD = r.grabD;
-    r.grabbing = false; r.grabName = ""; r.spin = 0; r.flip = 0;
+    const airTime = r.airTime;
+    closeAir(r);
+    r.spin = 0; r.flip = 0;
     if (airTime > 0.25 && r.isPlayer) sfx.land();
-    scoreTrick(r, airTime, spin, flip, grabTime, grabName, grabD);
+    scoreTrick(r, airTime);
   }
   if (r.press) endPress(r, true);
   r.grounded = true; r.roof = null; r.charge = 0;
@@ -5637,6 +5638,7 @@ function resetRider(r) {
     heading: 0, spin: 0, flip: 0, flipYaw: 0, sw: false, takeoffSw: false,
     grounded: true, roof: null, rail: null, press: null, groundVy: 0, airTime: 0, slip: 0,
     charge: 0, popped: false, jumpPrev: false, jumpT: 0, lungeCool: 0, lungeT: 0, grabbing: false, grabTime: 0, grabName: "",
+    combo: [], seg: { spin: 0, flip: 0, idle: 0 }, called: { spin: 0, flip: 0, moves: 0, grabs: 0, grabName: "", any: false },
     crashT: 0, crashSpin: 0, lean: 0, crouch: 0,
     trickScore: 0, finished: false, finishTime: 0, inp: NO_INPUT, net: null, netRaw: null,
   });
@@ -5747,7 +5749,10 @@ function leaveGround(r, y, vy) {
   const u = r.x - center(r.z), pipe = pipes.find((q) => r.z > q.z0 && r.z < q.z1 && Math.abs(u - q.uc) > q.flat + 1);
   r.oopSide = pipe ? Math.sign(u - pipe.uc) : 0;
   r.takeoffSw = r.sw;
-  r.called = { spin: 0, flip: 0, grab: false, any: false }; // what's been called out on this jump so far
+  // The tricks finished on this jump so far, and the rotation of the one in progress (see airStep).
+  r.combo = []; r.seg = { spin: 0, flip: 0, idle: 0 };
+  // What's been called out on this jump so far: the rotation in progress, and how many moves and grabs are done.
+  r.called = { spin: 0, flip: 0, moves: 0, grabs: 0, grabName: "", any: false };
   // Players' held inputs are latched (see airStep). Bots plan their tricks, so they aren't.
   const i = r.inp || NO_INPUT;
   // Steering isn't latched: a turn you're holding as you leave the ground spins you straight away.
@@ -5905,9 +5910,18 @@ function airStep(r, h, inp) {
     if (C) { if (!inp.tuck) C.tuck = false; if (!inp.brake) C.brake = false; }
     const carried = C && ((pitch > 0 && C.tuck) || (pitch < 0 && C.brake));
     const ease = carried ? Math.min(1, Math.max(0, (r.airTime - FLIP_EASE0) / FLIP_EASE)) : 1;
-    r.spin -= steer * SPIN_RATE * h;
+    // Each trick on a jump is banked into the combo once it's done (see bankMove),
+    // so a long jump can chain several: you finish one by letting go for a moment,
+    // or by turning or flipping the other way.
+    const dSpin = -steer * SPIN_RATE * h, dFlip = pitch * FLIP_RATE * ease * h;
+    const S = r.seg;
+    if ((dSpin && Math.sign(dSpin) !== Math.sign(S.spin) && segSpins(S)) ||
+        (dFlip && Math.sign(dFlip) !== Math.sign(S.flip) && segFlips(S))) bankMove(r);
+    r.spin += dSpin; S.spin += dSpin;
     r.spinMax = Math.max(r.spinMax, Math.abs(r.spin));
-    r.flip += pitch * FLIP_RATE * ease * h;
+    r.flip += dFlip; S.flip += dFlip;
+    S.idle = steer || pitch ? 0 : S.idle + h;
+    if (S.idle > SEG_IDLE && (segSpins(S) || segFlips(S))) bankMove(r);
     if (inp.grab) {
       if (!r.grabbing) {
         r.grabbing = true;
@@ -5916,7 +5930,11 @@ function airStep(r, h, inp) {
       r.grabTime += h;
       // Held long enough, some grabs turn into their tweaked version.
       if (r.grabTweak && r.grabTime > TWEAK_T) { [r.grabName, r.grabD] = r.grabTweak; r.grabTweak = null; }
-    } else r.grabbing = false;
+    } else if (r.grabbing) {
+      // Letting go banks the grab, so the next one is a new grab of its own.
+      r.grabbing = false;
+      bankGrab(r);
+    }
     if (r.isPlayer) callTricksInAir(r);
   }
   const [ground, roof] = surfaceAt(r.x, r.z, yPrev);
@@ -5955,8 +5973,7 @@ function land(r, ground) {
   r.charge = 0;
   const airTime = r.airTime;
   const wasGrabbing = r.grabbing;
-  const grabTime = r.grabTime, grabName = r.grabName, grabD = r.grabD ?? 1;
-  r.grabbing = false; r.grabName = "";
+  closeAir(r);
 
   if (!canControl(r)) { r.spin = 0; r.flip = 0; return; }
 
@@ -5979,7 +5996,7 @@ function land(r, ground) {
   r.heading = phi;
   if (airTime > 0.25) landingPuff(r, airTime);
   if (airTime > 0.25 && r.isPlayer) sfx.land();
-  scoreTrick(r, airTime, spin, flip, grabTime, grabName, grabD);
+  scoreTrick(r, airTime);
 }
 
 const FLIP_COUNT = ["", "", "Double ", "Triple ", "Quad "];
@@ -5997,7 +6014,9 @@ const TWEAK_T = 1.0;   // seconds a grab has to be held to turn into its tweaked
 // the tail (↓) a Wildcat. Spins taken off switch are Cabs (frontside) or switch
 // backsides. `mult` is how much harder than a plain spin or flip it is, and
 // scales its points. Switch isn't part of the name, except in Cabs (`cab`).
-function moveName(r, nFlip, n180, flip, spin) {
+// Takeoff tricks (Tamedog, Wildcat, Cab, Alley-oop) only name the first move of
+// a jump: `later` is set for the moves after it.
+function moveName(r, nFlip, n180, flip, spin, later = false) {
   const deg = n180 * 180, fs = spin > 0, cnt = flipCount(nFlip);
   if (nFlip > 0 && n180 > 0) {
     if (flip < 0 && fs) return nFlip === 1 && n180 === 3 ? { name: "McTwist", mult: 1.4 } : { name: `${cnt}Rodeo ${deg}`, mult: 1.15 };
@@ -6006,13 +6025,13 @@ function moveName(r, nFlip, n180, flip, spin) {
     return nFlip === 1 && n180 === 2 ? { name: "Miller Flip", mult: 1.3 } : { name: `${cnt}Underflip ${deg}`, mult: 1.35 };
   }
   if (nFlip > 0) {
-    if (nFlip === 1 && flip > 0 && r.popKind === "nose") return { name: "Tamedog", mult: 1.2 };
-    if (nFlip === 1 && flip < 0 && r.popKind === "tail") return { name: "Wildcat", mult: 1.2 };
+    if (nFlip === 1 && flip > 0 && r.popKind === "nose" && !later) return { name: "Tamedog", mult: 1.2 };
+    if (nFlip === 1 && flip < 0 && r.popKind === "tail" && !later) return { name: "Wildcat", mult: 1.2 };
     return { name: flipName(nFlip, flip), mult: 1 };
   }
-  const oop = r.oopSide && Math.sign(spin) === r.oopSide;
+  const oop = !later && r.oopSide && Math.sign(spin) === r.oopSide;
   let name = spinName(n180, spin), cab = false;
-  if (r.takeoffSw && fs) { name = n180 === 1 ? "Half Cab" : `Cab ${deg}`; cab = true; }
+  if (r.takeoffSw && fs && !later) { name = n180 === 1 ? "Half Cab" : `Cab ${deg}`; cab = true; }
   return { name: (oop ? "Alley-oop " : "") + name, mult: oop ? 1.2 : 1, cab };
 }
 
@@ -6054,65 +6073,123 @@ function pickGrab(r, inp, steer) {
 // would land clean. The full trick and its points still come on landing.
 function callTricksInAir(r) {
   const c = r.called;
-  const n180 = Math.floor((Math.abs(r.spin) + 0.25) / Math.PI);
-  const nFlip = Math.floor((Math.abs(r.flip) + 0.3) / (Math.PI * 2));
+  const n180 = segSpins(r.seg), nFlip = segFlips(r.seg);
   const grab = r.grabTime > GRAB_MIN;
-  // The spin and flip share a line, so they merge into one name (a Cork, a Rodeo...).
+  // The spin and flip of a move share a line, so they merge into one name (a Cork, a Rodeo...).
   if (nFlip > c.flip || n180 > c.spin) {
     c.flip = Math.max(c.flip, nFlip); c.spin = Math.max(c.spin, n180);
-    const part = moveName(r, c.flip, c.spin, r.flip, r.spin).name;
+    const part = moveName(r, c.flip, c.spin, r.seg.flip, r.seg.spin, c.moves > 0).name;
     c.any = true;
-    airTrickAdd(r, part, "move");
+    airTrickAdd(r, part, `move${c.moves}`);
     announceInAir(part);
   }
   // A grab gets its own line, which changes if the grab turns into its tweaked version.
   if (grab && c.grabName !== r.grabName) {
-    c.grab = true; c.grabName = r.grabName;
+    c.grabName = r.grabName;
     c.any = true;
-    airTrickAdd(r, r.grabName, "grab");
+    airTrickAdd(r, r.grabName, `grab${c.grabs}`);
     announceInAir(r.grabName);
   }
 }
 
-// Points for a trick: each flip, spin and grab, a bit for air time, more for
-// combining kinds of trick, and more again for taking off switch.
-// `t` is { nFlip, n180, grabTime, grabD, airTime, sw, mult, shifty, pop }: grabD is
-// the grab's difficulty, mult the rotation's (see moveName), pop how you
-// popped if it was a plain ollie.
+// The rotation in progress: how many half spins and whole flips it has done,
+// counting one as done a little before it's exactly round.
+const segSpins = (S) => Math.floor((Math.abs(S.spin) + 0.25) / Math.PI);
+const segFlips = (S) => Math.floor((Math.abs(S.flip) + 0.3) / (Math.PI * 2));
+const SEG_IDLE = 0.15; // seconds without turning or flipping that finish a move
+
+// Bank the rotation in progress as a finished move in the combo. Whatever's
+// left over past the last whole half spin or flip carries on into the next one.
+function bankMove(r) {
+  const S = r.seg, c = r.called;
+  const n180 = Math.round(Math.abs(S.spin) / Math.PI);
+  const nFlip = Math.round(Math.abs(S.flip) / (Math.PI * 2));
+  if (n180 || nFlip) {
+    const m = moveName(r, nFlip, n180, S.flip, S.spin, c.moves > 0);
+    r.combo.push({ kind: "move", name: m.name, nFlip, n180, mult: m.mult, cab: m.cab });
+    if (r.isPlayer) airTrickRename(`move${c.moves}`, m.name);
+    c.moves++;
+  }
+  S.spin -= Math.sign(S.spin) * n180 * Math.PI;
+  S.flip -= Math.sign(S.flip) * nFlip * Math.PI * 2;
+  S.idle = 0;
+  c.spin = 0; c.flip = 0;
+}
+// Bank the grab you're letting go of, if it was held long enough to count.
+function bankGrab(r) {
+  if (r.grabTime > GRAB_MIN) {
+    r.combo.push({ kind: "grab", name: r.grabName, t: r.grabTime, d: r.grabD ?? 1 });
+    r.called.grabs++;
+  }
+  r.called.grabName = "";
+  r.grabTime = 0; r.grabName = ""; r.grabD = 1; r.grabTweak = null;
+}
+// Touching down (or onto a rail): bank whatever's still in progress.
+function closeAir(r) {
+  bankMove(r);
+  bankGrab(r);
+  r.grabbing = false;
+}
+// The tricks on this jump so far, counting the ones in progress as they stand.
+function comboSoFar(r) {
+  const list = r.combo.slice(), c = r.called;
+  if (c.flip || c.spin) {
+    const m = moveName(r, c.flip, c.spin, r.seg.flip, r.seg.spin, c.moves > 0);
+    list.push({ kind: "move", name: m.name, nFlip: c.flip, n180: c.spin, mult: m.mult });
+  }
+  if (r.grabTime > GRAB_MIN) list.push({ kind: "grab", name: r.grabName, t: r.grabTime, d: r.grabD ?? 1 });
+  return list;
+}
+
+// Points for a jump: each flip, spin and grab in its combo, a bit for air
+// time, more for combining kinds of trick, more for chaining different tricks
+// together, and more again for taking off switch.
+// `t` is { combo, airTime, sw, shifty, pop }: combo is the list of moves
+// ({ nFlip, n180, mult }, mult being how hard it is, see moveName) and grabs
+// ({ t, d }, held for t seconds with difficulty d), pop how you popped if it
+// was a plain ollie.
 function trickPoints(t) {
-  let pts = 0;
-  const grab = t.grabTime > GRAB_MIN;
-  if (t.nFlip > 0) pts += FLIP_POINTS[Math.min(t.nFlip, FLIP_POINTS.length - 1)];
-  if (t.n180 > 0) pts += SPIN_POINTS[Math.min(t.n180, SPIN_POINTS.length - 1)];
-  pts = Math.round(pts * (t.mult ?? 1));
-  if (grab) pts += Math.round((100 + 400 * Math.min(t.grabTime, 1.5)) * (t.grabD ?? 1));
+  let pts = 0, flips = false, spins = false, grabs = false;
+  for (const k of t.combo) {
+    if (k.kind === "grab") {
+      pts += Math.round((100 + 400 * Math.min(k.t, 1.5)) * k.d);
+      grabs = true;
+      continue;
+    }
+    let p = 0;
+    if (k.nFlip > 0) { p += FLIP_POINTS[Math.min(k.nFlip, FLIP_POINTS.length - 1)]; flips = true; }
+    if (k.n180 > 0) { p += SPIN_POINTS[Math.min(k.n180, SPIN_POINTS.length - 1)]; spins = true; }
+    pts += Math.round(p * (k.mult ?? 1));
+  }
   if (t.shifty) pts += 150;
   if (t.pop && !pts) pts += t.pop === "nose" ? 75 : 50; // a plain ollie or nollie
   if (t.airTime > 0.6) pts += Math.round(t.airTime * 60);
-  const kinds = (t.nFlip > 0) + (t.n180 > 0) + grab + !!t.shifty;
+  const kinds = flips + spins + grabs + !!t.shifty;
   if (kinds >= 2) pts = Math.round(pts * (kinds >= 3 ? 2 : 1.5));
+  // Chaining tricks: a quarter more for each different move or grab after the
+  // first of each (a single move with a single grab is one trick), up to triple.
+  const distinct = (kind) => new Set(t.combo.filter((k) => (k.kind === "grab") === (kind === "grab")).map((k) => k.name)).size;
+  const extra = Math.max(0, distinct("move") - 1) + Math.max(0, distinct("grab") - 1);
+  if (extra) pts = Math.round(pts * Math.min(3, 1 + 0.25 * extra));
   if (t.sw) pts = Math.round(pts * 1.25);
   return pts;
 }
 
-function scoreTrick(r, airTime, spin, flip, grabTime, grabName, grabD) {
-  const n180 = Math.round(Math.abs(spin) / Math.PI);
-  const nFlip = Math.round(Math.abs(flip) / (Math.PI * 2));
-  const grab = grabTime > GRAB_MIN;
-  const move = nFlip > 0 || n180 > 0 ? moveName(r, nFlip, n180, flip, spin) : null;
+// Score the jump's combo (closeAir has banked it all by now).
+function scoreTrick(r, airTime) {
+  const combo = r.combo;
+  const moves = combo.filter((k) => k.kind === "move"), grab = combo.some((k) => k.kind === "grab");
   // A Shifty: twist the board crosswise and back again before you land.
-  const shifty = !move && r.spinMax > 0.6;
-  const parts = [];
-  if (move) parts.push(move.name);
+  const shifty = !moves.length && r.spinMax > 0.6;
+  const parts = combo.map((k) => k.name); // in the order you did them
   if (shifty) parts.push("Shifty");
-  if (grab) parts.push(grabName);
   // Nothing else: an ollie (or nollie) earns a little, and a long one is Big Air.
-  const pop = !move && !shifty && !grab && r.popped && airTime > 0.3 ? r.popKind : null;
+  const pop = !moves.length && !shifty && !grab && r.popped && airTime > 0.3 ? r.popKind : null;
   if (pop) parts.push(pop === "nose" ? "Nollie" : "Ollie");
-  if (!move && !shifty && !grab && airTime > 0.8) parts.push("Big Air");
+  if (!moves.length && !shifty && !grab && airTime > 0.8) parts.push("Big Air");
   if (parts.length === 0) return;
-  if (r.takeoffSw && !move?.cab) parts.unshift("Switch");
-  const pts = trickPoints({ nFlip, n180, grabTime, grabD, airTime, sw: r.takeoffSw, mult: move?.mult, shifty, pop });
+  if (r.takeoffSw && !moves[0]?.cab) parts.unshift("Switch");
+  const pts = trickPoints({ combo, airTime, sw: r.takeoffSw, shifty, pop });
   r.trickScore += pts;
   if (!r.isPlayer) return;
   sfx.trick();
@@ -7092,6 +7169,11 @@ function airTrickLine(kind, text) {
   void li.offsetWidth; // restart the pop
   li.classList.add("latest");
 }
+// A move's name can settle on landing or banking (rounded to the nearest whole rotation).
+function airTrickRename(kind, text) {
+  const li = airLines[kind];
+  if (li && li.textContent !== text) li.textContent = text;
+}
 function airTrickEnd(outcome, pts) {
   if (!airLive) return;
   airLive = false;
@@ -7110,11 +7192,7 @@ function updateAirTrick() {
   if (!airLive) return;
   // Touched down without the trick being scored (finishing mid-air, say): it doesn't count.
   if (me.grounded) return airTrickEnd("lost");
-  const c = me.called;
-  const move = c.flip || c.spin ? moveName(me, c.flip, c.spin, me.flip, me.spin) : null;
-  airVal.textContent = fmt(trickPoints({
-    nFlip: c.flip, n180: c.spin, grabTime: c.grab ? me.grabTime : 0, grabD: me.grabD, airTime: me.airTime, sw: me.takeoffSw, mult: move?.mult,
-  }));
+  airVal.textContent = fmt(trickPoints({ combo: comboSoFar(me), airTime: me.airTime, sw: me.takeoffSw }));
 }
 
 let popupTimer = 0;
