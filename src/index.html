@@ -19,7 +19,9 @@
   h1 { font-size: 1.4rem; margin: 0 0 1.5rem; font-weight: 600; letter-spacing: 0.04em; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
   a {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
     padding: 1rem 1.25rem;
     background: #171a21;
     border: 1px solid #2a2f3a;
@@ -28,6 +30,7 @@
     text-decoration: none;
   }
   a:hover, a:focus-visible { border-color: #4f8cff; }
+  .icon { flex: none; width: 56px; height: 56px; border-radius: 10px; box-shadow: 0 0 0 1px #2a2f3a; }
   .name { font-weight: 600; }
   .desc { margin-top: 0.25rem; font-size: 0.9rem; opacity: 0.7; }
 </style>
@@ -38,32 +41,47 @@
   <ul>
     <li>
       <a href="catch-it/">
-        <div class="name">Catch It</div>
-        <div class="desc">Catch the green blocks, dodge the red ones.</div>
+        <img class="icon" src="catch-it/icon.svg" alt="" width="56" height="56">
+        <div>
+          <div class="name">Catch It</div>
+          <div class="desc">Catch the green blocks, dodge the red ones.</div>
+        </div>
       </a>
     </li>
     <li>
       <a href="brick-breaker/">
-        <div class="name">Brick Breaker</div>
-        <div class="desc">Bounce the ball off your paddle and smash every brick.</div>
+        <img class="icon" src="brick-breaker/icon.svg" alt="" width="56" height="56">
+        <div>
+          <div class="name">Brick Breaker</div>
+          <div class="desc">Bounce the ball off your paddle and smash every brick.</div>
+        </div>
       </a>
     </li>
     <li>
       <a href="sky-hop/">
-        <div class="name">Sky Hop</div>
-        <div class="desc">Tap to flap through the gaps between the pillars.</div>
+        <img class="icon" src="sky-hop/icon.svg" alt="" width="56" height="56">
+        <div>
+          <div class="name">Sky Hop</div>
+          <div class="desc">Tap to flap through the gaps between the pillars.</div>
+        </div>
       </a>
     </li>
     <li>
       <a href="powder-run/">
-        <div class="name">Powder Run</div>
-        <div class="desc">Snowboard down ten 3D courses, from a neon city and an icy gorge to a lava flow, a mountain highway, a town at midnight, the face of Everest and the Moon, spinning and grabbing off kickers and cliffs.</div>
+        <img class="icon" src="powder-run/icon.svg" alt="" width="56" height="56">
+        <div>
+          <div class="name">Powder Run</div>
+          <div class="desc">Snowboard down ten 3D courses, from a neon city and an icy gorge to a lava flow, a mountain highway, a town at midnight, the face of Everest and the Moon, spinning and grabbing off kickers and cliffs.</div>
+        </div>
       </a>
     </li>
     <li>
       <a href="footbag-jam/">
-        <div class="name">Footbag Jam</div>
-        <div class="desc">Keep the footbag in the air on the beach with heads, knees, toes and back kicks.</div>
+        <img class="icon" src="footbag-jam/icon.svg" alt="" width="56" height="56">
+        <div>
+          <div class="name">Footbag Jam</div>
+          <div class="desc">Keep the footbag in the air on the beach with heads, knees, toes and back kicks.</div>
+        </div>
       </a>
     </li>
   </ul>
