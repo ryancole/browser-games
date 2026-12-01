@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f78d8"/>
+      <stop offset="1" stop-color="#bfeaff"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3ee6d6"/>
+      <stop offset="1" stop-color="#0a6a86"/>
+    </linearGradient>
+    <clipPath id="c"><rect width="64" height="64" rx="12"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="64" height="64" fill="url(#sky)"/>
+    <circle cx="50" cy="13" r="6" fill="#fffbe8"/>
+    <path d="M-2 44 Q10 36 20 42 T42 40 T66 38 L66 66 L-2 66 Z" fill="url(#sea)"/>
+    <path d="M-2 44 Q10 36 20 42 T42 40 T66 38" fill="none" stroke="#f4fbff" stroke-width="2"/>
+    <g fill="#ffffff" opacity="0.9">
+      <circle cx="13" cy="40" r="2.4"/><circle cx="9" cy="36" r="1.8"/><circle cx="6" cy="40" r="1.6"/><circle cx="16" cy="35" r="1.4"/>
+    </g>
+  </g>
+  <g transform="rotate(-16 32 34)">
+    <path d="M14 38 L46 38 Q52 38 54 34 L40 31 L18 31 Z" fill="#ff6a2a"/>
+    <path d="M14 38 L46 38 Q50 38 52 36 L16 36 Z" fill="#f4f4f4"/>
+    <rect x="22" y="28" width="12" height="3.5" rx="1.5" fill="#1a1d24"/>
+    <path d="M38 31 L40 24" stroke="#2a2a2a" stroke-width="2" stroke-linecap="round"/>
+    <path d="M27 28 L27 20" stroke="#ffd23a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M27 22 L39 24" stroke="#1a1d26" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="27" cy="15" r="3.4" fill="#ffffff"/>
+  </g>
+</svg>
