@@ -128,6 +128,7 @@ Any of them can give you air. Pop an ollie at the top of a bump for more height.
 While you race, the screen shows:
 
 - **Top left:** your race time, in minutes, seconds and hundredths (0'17"29), with your trick points underneath.
+- **Left, under the time (keyboard only):** the controls. Each line says what its key does right now, on the ground, in the air or on a rail, and lights up while you hold it. `H` folds it away (and back), and the game remembers your choice. On a short screen with a course's song video showing, it's hidden to make room.
 - **Top right:** your speed in mph.
 - **Below your rider, in the air:** the trick you're throwing, part by part, under the points it's worth if you land it now.
 - **Bottom right:** your place (1st, 2nd and so on) above a map of the course. The map is a line from S (start) at the bottom to G (goal) at the top, following the course's bends. You're the orange marker with your place in it, and the other riders are dots in their name-tag colours.
@@ -289,6 +290,7 @@ A grind scores 150 plus 250 a second (up to four seconds), times the trick's mul
 | Toggle sound             | `M`                            | Sound button |
 | Toggle music             | `N`                            | Music button |
 | Toggle announcer         | `V`                            | Voice button |
+| Hide / show the controls list | `H`                       | (not shown on touch) |
 
 ## High scores
 

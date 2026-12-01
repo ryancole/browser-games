@@ -67,6 +67,35 @@
     text-shadow: 3px 3px 0 #4a2a00, -1px -1px 0 #4a2a00, 1px -1px 0 #4a2a00, -1px 1px 0 #4a2a00;
   }
   #pos small { font-size: 0.55em; }
+  /* Controls down the left, under the time. Each line says what its key does
+     right now (on the ground, in the air or on a rail), and lights up while
+     you hold it. H folds it away to just the hint. */
+  /* Centred down the left edge, but never up under the time and tricks; with a
+     song's video in the bottom left, centred in the gap between the two. */
+  #keys { left: 0; top: max(50%, 210px); transform: translateY(-50%); font-style: normal; }
+  body:has(#yt.on) #keys { top: max(calc((118px + 100vh - 306px) / 2), 210px); }
+  #keys ol {
+    list-style: none; margin: 0; padding: 0.45rem 1.6rem 0.5rem 0.9rem; display: grid; gap: 0.2rem;
+    background: linear-gradient(90deg, rgba(18, 22, 32, 0.66) 0%, rgba(18, 22, 32, 0.5) 70%, rgba(18, 22, 32, 0) 100%);
+  }
+  #keys li { display: flex; align-items: center; gap: 0.55rem; font-size: 0.8rem; font-weight: 700; color: #e6ebf5; opacity: 0.8; transition: opacity 0.12s; }
+  #keys .kc { display: flex; gap: 0.2rem; min-width: 3.4rem; }
+  #keys kbd {
+    display: inline-block; min-width: 1.45rem; padding: 0.05rem 0.35rem; text-align: center;
+    font: 800 0.72rem system-ui, sans-serif; color: #f4f6fa;
+    background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.28); border-bottom-width: 2px; border-radius: 4px;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  #keys .what { text-shadow: 1px 1px 0 #1a1d26; white-space: nowrap; }
+  #keys li.on { opacity: 1; }
+  #keys li.on kbd { background: #ffd84f; border-color: #ffd84f; color: #2b2000; }
+  #keys li.on .what { color: #ffd84f; }
+  #keys .keys-foot { padding: 0.3rem 0 0 0.9rem; font-size: 0.68rem; font-weight: 700; color: #e6ebf5; opacity: 0.6; text-shadow: 1px 1px 0 #1a1d26; }
+  #keys .keys-foot kbd { min-width: 0; font-size: 0.62rem; padding: 0 0.3rem; }
+  #keys.folded ol { display: none; }
+  /* Short screens with the song's video up in the bottom left: no room for both. */
+  @media (max-height: 609px) { body:has(#yt.on) #keys { display: none; } }
+  @media (pointer: coarse) { #keys { display: none !important; } }
   /* Licensed song for the course: its YouTube video, credited, above the sound buttons.
      YouTube needs embedded players to be visible and at least 200 x 200. */
   #yt {
@@ -449,6 +478,18 @@
 <div id="hud" class="race-hud">
   <div class="band"><span class="lbl">TIME</span><span class="val" id="time">0'00"00</span></div>
   <div class="band sub"><span class="lbl">TRICKS</span><span class="val" id="tricks">0</span></div>
+</div>
+<!-- Controls down the left side, for keyboards (touch has its own labelled buttons). -->
+<div id="keys" class="race-hud">
+  <ol id="keys-list">
+    <li data-k="steer"><span class="kc"><kbd>←</kbd><kbd>→</kbd></span><span class="what"></span></li>
+    <li data-k="tuck"><span class="kc"><kbd>↑</kbd></span><span class="what"></span></li>
+    <li data-k="brake"><span class="kc"><kbd>↓</kbd></span><span class="what"></span></li>
+    <li data-k="jump"><span class="kc"><kbd>Space</kbd></span><span class="what"></span></li>
+    <li data-k="grab"><span class="kc"><kbd>Shift</kbd></span><span class="what"></span></li>
+    <li data-k="restart"><span class="kc"><kbd>R</kbd></span><span class="what">Restart</span></li>
+  </ol>
+  <div class="keys-foot"><kbd>H</kbd> <span id="keys-toggle">hide controls</span></div>
 </div>
 <div id="speedo" class="race-hud"><div class="band"><span class="val" id="speed">0</span><span class="lbl">mph</span></div></div>
 <div id="course-map" class="race-hud"><div id="pos">1<small>st</small></div><canvas id="map"></canvas></div>
@@ -5539,6 +5580,7 @@ window.addEventListener("keydown", (e) => {
   if (e.code === "KeyM") toggleMute();
   else if (e.code === "KeyN") toggleMusic();
   else if (e.code === "KeyV") toggleVoice();
+  else if (e.code === "KeyH") foldKeys(!keysFolded);
   else if (e.code === "KeyR" && state !== "menu" && state !== "title") requestRestart();
   else if (e.code === "Enter" && resultsShown) requestRestart();
 });
@@ -7122,6 +7164,34 @@ function fmtRaceTime(t) {
   return `${Math.floor(cs / 6000)}'${String(Math.floor(cs / 100) % 60).padStart(2, "0")}"${String(cs % 100).padStart(2, "0")}`;
 }
 
+// The controls on the left (see #keys): what each key does where you are now.
+const KEY_HINTS = {
+  ground: { steer: "Steer", tuck: "Tuck for speed", brake: "Brake", jump: "Hold & let go: jump · tap: lunge", grab: "With ↑ ↓: press · ← →: hand drag" },
+  air: { steer: "Spin", tuck: "Front flip", brake: "Back flip", jump: "With grab: two-handed grab", grab: "Grab · hold a direction to pick" },
+  rail: { steer: "← boardslide · → lipslide", tuck: "Nose press", brake: "Tail press · with ← →: bluntslide", jump: "Pop off", grab: "—" },
+};
+const keysEl = $("keys"), keysToggle = $("keys-toggle");
+const keyLines = Object.fromEntries([...keysEl.querySelectorAll("li")].map((li) => [li.dataset.k, li]));
+let keysWhere = "", keysFolded = store.get("powderrun-keys") === "hidden";
+function foldKeys(fold) {
+  keysFolded = fold;
+  store.set("powderrun-keys", fold ? "hidden" : "shown");
+  keysEl.classList.toggle("folded", fold);
+  keysToggle.textContent = fold ? "show controls" : "hide controls";
+}
+foldKeys(keysFolded);
+function updateKeys() {
+  if (keysFolded) return;
+  const where = me.rail ? "rail" : me.grounded ? "ground" : "air";
+  if (where !== keysWhere) {
+    keysWhere = where;
+    for (const [k, text] of Object.entries(KEY_HINTS[where])) keyLines[k].querySelector(".what").textContent = text;
+  }
+  const i = readInput();
+  const held = { steer: i.left || i.right, tuck: i.tuck, brake: i.brake, jump: i.jump, grab: i.grab, restart: keys.has("KeyR") };
+  for (const k in held) if (keyLines[k].classList.contains("on") !== held[k]) keyLines[k].classList.toggle("on", held[k]);
+}
+
 let hudPlace = 0;
 function updateHUD() {
   const racing = state === "countdown" || state === "run";
@@ -7132,6 +7202,7 @@ function updateHUD() {
   timeEl.textContent = fmtRaceTime(me.finished ? me.finishTime : raceTime);
   speedEl.textContent = Math.round(Math.hypot(me.vx, me.vz) * MPH); // m/s to miles an hour
   tricksEl.textContent = fmt(me.trickScore);
+  updateKeys();
   updateAirTrick();
   const place = standings().indexOf(me) + 1;
   if (place !== hudPlace) {
