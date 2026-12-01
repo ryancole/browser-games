@@ -110,7 +110,7 @@ Any of them can give you air. Pop an ollie at the top of a bump for more height.
 
 ## How to play
 
-- Solo, you race three bots: Juniper, Blaze and Nova, from easiest to hardest. Your place is shown on the race screen, and the results screen lists the finishing order, filling in live as other riders cross the line. Riders pass through each other.
+- Solo, you race three bots: Juniper, Blaze and Nova, from easiest to hardest. On a long enough air, the better ones chain two or three tricks. Your place is shown on the race screen, and the results screen lists the finishing order, filling in live as other riders cross the line. Riders pass through each other.
 - Carve left and right to follow the run. The banks on either side are steep and lined with trees (and lamp posts in the city), and hitting one wipes you out, as does hitting a tree on an island, a boulder or the wall of a building. Safety nets part way up each bank stop you leaving the course: you can't jump over them, and riding into one turns you along it and scrubs off a little speed.
 - Tuck to go faster. Brake to skid and turn more sharply.
 - Each kicker has a bright lip (orange on most courses, neon pink in the city). Hold jump on the approach to charge an ollie and release it at the lip to get more air. You can also release just after leaving the lip.
@@ -119,7 +119,7 @@ Any of them can give you air. Pop an ollie at the top of a bump for more height.
 - Spins and flips combine into off-axis inverts with their own names: a backflip with a backside spin is a Cork, with a frontside spin a Rodeo, and so on.
 - On a long jump you can chain several tricks. Letting go of spin and flip for a moment, or turning or flipping the other way, finishes the move you were doing, and the next one starts fresh: a Backflip then a Frontflip, or a Frontside 360 then a Backside 360. Letting go of a grab finishes it too, so the next grab is a new one. Every trick in the chain counts when you land.
 - On the ground, hold grab with ↑ or ↓ to press the nose or tail into the snow, and steer while pressing to butter the board round. Hold grab while carving to drag a hand in the snow.
-- Your trick builds up in a list as you complete each part in the air. It starts in the middle under your rider, and as soon as a second part comes in it slides off to the right, just far enough to clear your rider. It keeps one line for each move and each grab, counting up in place: a spin goes 180, 360, 540..., a flip goes Backflip, Double Backflip..., and a grab line appears once you've held a grab long enough. Chain another move or grab and it gets a line of its own below. The line that just changed is highlighted. Above the list is what the trick is worth if you land it now, so you can see what you stand to lose. Land it and the list turns green with your points; wipe out and it turns red and is struck out.
+- Your trick builds up in a list as you complete each part in the air. It starts in the middle under your rider, and as soon as a second part comes in it slides off to the right, just far enough to clear your rider. It keeps one line for each move and each grab, counting up in place: a spin goes 180, 360, 540..., a flip goes Backflip, Double Backflip..., and a grab line appears once you've held a grab long enough. Chain another move or grab and it gets a line of its own below, and the chain bonus shows next to the points (CHAIN ×1.25, ×1.5...). The line that just changed is highlighted. Above the list is what the trick is worth if you land it now, so you can see what you stand to lose. Land it and the list turns green with your points; wipe out and it turns red and is struck out.
 - Let go of the grab and line your board up with the direction you're travelling before you touch down. Landing sideways, upside down, part way through a flip or while still grabbing is a wipeout. Landing backwards counts, and you ride switch until your next trick.
 - When you wipe out you go limp: your body becomes a ragdoll that tumbles and slides down the hill with the speed you had, bouncing off trees, posts, walls and the nets and knocking the snow off whatever it hits. Your board comes off and slides away on its own. After a couple of seconds you get up, back on your board, wherever your body came to rest.
 
@@ -259,7 +259,7 @@ A grind scores 150 plus 250 a second (up to four seconds), times the trick's mul
 | ------------------ | ----------------------------------------- |
 | Spin               | 100 for a 180, 250 for a 360, then more for each extra half turn, up to 5,300 for a 2160 |
 | Invert             | The spin and flip points times the invert's multiplier (see [Tricks](#tricks)) |
-| Grab               | 100 plus up to 600 for holding it longer, times the grab's difficulty |
+| Grab               | 100 plus up to 600 for holding it longer, times the grab's difficulty; the same grab again on one jump is worth half as much each time |
 | Shifty             | 150                                       |
 | Ollie / Nollie     | 50 / 75, only when it's the whole trick   |
 | Air time           | 60 per second of air                      |

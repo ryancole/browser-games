@@ -119,6 +119,13 @@
   }
   #air.side .band { padding-left: 0.6rem; background: linear-gradient(90deg, rgba(18, 22, 32, 0.65) 0%, rgba(18, 22, 32, 0.65) 70%, rgba(18, 22, 32, 0) 100%); }
   #air .band .val { font-size: clamp(1.1rem, 3vw, 1.6rem); }
+  /* The chain bonus, once you've chained a second move or grab. */
+  #air .chain {
+    margin-left: 0.5rem; font-weight: 900; font-size: clamp(0.75rem, 1.8vw, 1rem);
+    letter-spacing: 0.06em; color: #ffd84f; text-shadow: 2px 2px 0 #1a1d26;
+  }
+  #air .chain:empty { display: none; }
+  #air .chain.bump { animation: air-pop 0.25s ease-out; }
   #air ol { list-style: none; margin: 0.25rem 0 0; padding: 0; display: flex; flex-direction: column; align-items: center; }
   #air.side ol { align-items: flex-start; margin-left: 0.6rem; }
   #air li {
@@ -129,8 +136,8 @@
   }
   #air li.latest { color: #ffd84f; opacity: 1; animation: air-pop 0.25s ease-out; }
   @keyframes air-pop { from { transform: scale(1.3); } }
-  #air.landed .val, #air.landed li { color: #7fe0a8; }
-  #air.lost .val, #air.lost li { color: #ff6b6b; text-decoration: line-through; }
+  #air.landed .val, #air.landed li, #air.landed .chain { color: #7fe0a8; }
+  #air.lost .val, #air.lost li, #air.lost .chain { color: #ff6b6b; text-decoration: line-through; }
   #popup .pts { display: block; font-size: 0.75em; color: #ffd84f; }
   #popup.bad .pts { color: #ff6b6b; }
   #count {
@@ -462,7 +469,7 @@
   <button id="leave-lobby" class="secondary" style="display: none">Leave lobby</button>
 </div>
 <div id="air" class="race-hud">
-  <div class="band"><span class="lbl" id="air-lbl">TRICK</span><span class="val" id="air-val">0</span></div>
+  <div class="band"><span class="lbl" id="air-lbl">TRICK</span><span class="val" id="air-val">0</span><span class="chain" id="air-chain"></span></div>
   <ol id="air-list"></ol>
 </div>
 <div id="popup"></div>
@@ -6096,7 +6103,9 @@ function callTricksInAir(r) {
 // counting one as done a little before it's exactly round.
 const segSpins = (S) => Math.floor((Math.abs(S.spin) + 0.25) / Math.PI);
 const segFlips = (S) => Math.floor((Math.abs(S.flip) + 0.3) / (Math.PI * 2));
-const SEG_IDLE = 0.15; // seconds without turning or flipping that finish a move
+// Seconds without turning or flipping that finish a move: long enough that a
+// slip of the finger mid-rotation doesn't split it, short enough to chain fast.
+const SEG_IDLE = 0.2;
 
 // Bank the rotation in progress as a finished move in the combo. Whatever's
 // left over past the last whole half spin or flip carries on into the next one.
@@ -6150,9 +6159,13 @@ function comboSoFar(r) {
 // was a plain ollie.
 function trickPoints(t) {
   let pts = 0, flips = false, spins = false, grabs = false;
+  const seen = {};
   for (const k of t.combo) {
     if (k.kind === "grab") {
-      pts += Math.round((100 + 400 * Math.min(k.t, 1.5)) * k.d);
+      // Doing the same grab again on one jump is worth half as much each time,
+      // so tapping grab over and over on a long air doesn't pile up points.
+      const rep = (seen[k.name] = (seen[k.name] || 0) + 1);
+      pts += Math.round((100 + 400 * Math.min(k.t, 1.5)) * k.d / 2 ** (rep - 1));
       grabs = true;
       continue;
     }
@@ -6166,13 +6179,16 @@ function trickPoints(t) {
   if (t.airTime > 0.6) pts += Math.round(t.airTime * 60);
   const kinds = flips + spins + grabs + !!t.shifty;
   if (kinds >= 2) pts = Math.round(pts * (kinds >= 3 ? 2 : 1.5));
-  // Chaining tricks: a quarter more for each different move or grab after the
-  // first of each (a single move with a single grab is one trick), up to triple.
-  const distinct = (kind) => new Set(t.combo.filter((k) => (k.kind === "grab") === (kind === "grab")).map((k) => k.name)).size;
-  const extra = Math.max(0, distinct("move") - 1) + Math.max(0, distinct("grab") - 1);
-  if (extra) pts = Math.round(pts * Math.min(3, 1 + 0.25 * extra));
+  pts = Math.round(pts * chainMult(t.combo));
   if (t.sw) pts = Math.round(pts * 1.25);
   return pts;
+}
+// Chaining tricks: a quarter more for each different move or grab after the
+// first of each (a single move with a single grab is one trick), up to triple.
+function chainMult(combo) {
+  const distinct = (grab) => new Set(combo.filter((k) => (k.kind === "grab") === grab).map((k) => k.name)).size;
+  const extra = Math.max(0, distinct(false) - 1) + Math.max(0, distinct(true) - 1);
+  return Math.min(3, 1 + 0.25 * extra);
 }
 
 // Score the jump's combo (closeAir has banked it all by now).
@@ -6657,16 +6673,55 @@ function planTrick(r, b) {
   const avail = left - (0.3 - 0.2 * b.skill) + (greedy ? 0.45 : 0);
   if (avail < 0.35) return null;
   const flipTime = (Math.PI * 2) / FLIP_RATE, halfSpin = Math.PI / SPIN_RATE;
-  let flips = 0;
-  if (avail > flipTime && Math.random() < 0.3 + 0.45 * b.skill) flips = avail > flipTime * 2 && Math.random() < b.skill - 0.4 ? 2 : 1;
-  const maxHalves = Math.min(6, Math.floor(avail / halfSpin));
-  const halves = Math.round(maxHalves * Math.random() * (0.5 + 0.5 * b.skill) + (flips ? 0 : 0.3));
-  const end = r.airTime + left;
-  return {
-    spin: halves * Math.PI, spinDir: Math.random() < 0.5 ? 1 : -1,
-    flip: flips * Math.PI * 2, flipDir: Math.random() < 0.65 ? -1 : 1,
-    grab: Math.random() < 0.55, grabFrom: r.airTime + 0.1, grabTo: end - (greedy ? 0.1 : 0.3),
-  };
+  // A plan is a list of moves done one after another, each pausing long enough
+  // at the end to finish it (see SEG_IDLE). Short jumps fit one; on a long
+  // air (the Moon, say) the better bots chain up to three.
+  const steps = [];
+  let at = 0, room = avail;
+  while (steps.length < 3 && room >= 0.35) {
+    if (steps.length && Math.random() > b.skill) break;
+    let flips = 0;
+    if (room > flipTime && Math.random() < 0.3 + 0.45 * b.skill) flips = room > flipTime * 2 && Math.random() < b.skill - 0.4 ? 2 : 1;
+    const maxHalves = Math.min(6, Math.floor(room / halfSpin));
+    const halves = Math.round(maxHalves * Math.random() * (0.5 + 0.5 * b.skill) + (flips ? 0 : 0.3));
+    const grab = Math.random() < 0.55;
+    if (!flips && !halves && !grab) break;
+    // Each move after the first needs its own time; a lone grab holds for a while.
+    const dur = Math.max(flips * flipTime, halves * halfSpin, grab ? 0.5 : 0);
+    steps.push({
+      at, dur, spin: halves * Math.PI, spinDir: Math.random() < 0.5 ? 1 : -1,
+      flip: flips * Math.PI * 2, flipDir: Math.random() < 0.65 ? -1 : 1, grab,
+    });
+    at += dur + SEG_IDLE + 0.1;
+    room = avail - at;
+  }
+  if (!steps.length) return null;
+  // The last grab is held for as long as there's time, as a single trick always was.
+  const last = steps[steps.length - 1];
+  if (last.grab) last.grabTo = left - (greedy ? 0.1 : 0.3);
+  return { start: r.airTime, steps, i: 0 };
+}
+
+// Work through a planned chain of moves (see planTrick). Each step's rotation
+// is measured from where the step started, so the moves add up to a landing.
+function botAirInput(r, p, inp, h) {
+  const s = p.steps[p.i];
+  if (!s) return;
+  const t = r.airTime - p.start;
+  if (t < s.at) return; // pausing between moves
+  if (s.spin0 == null) { s.spin0 = r.spin; s.flip0 = r.flip; }
+  const spinning = Math.abs(r.spin - s.spin0) < s.spin - SPIN_RATE * h * 0.5;
+  const flipping = Math.abs(r.flip - s.flip0) < s.flip - FLIP_RATE * h * 0.5;
+  if (spinning) inp[s.spinDir > 0 ? "left" : "right"] = true;
+  if (flipping) inp[s.flipDir > 0 ? "tuck" : "brake"] = true;
+  const grabTo = s.grabTo ?? s.at + s.dur;
+  inp.grab = s.grab && t > s.at + 0.1 && t < grabTo;
+  // Done: on to the next, which starts after a pause long enough to finish this one.
+  if (!spinning && !flipping && !inp.grab && t >= s.at + s.dur) {
+    p.i++;
+    const n = p.steps[p.i];
+    if (n) n.at = Math.max(n.at, t + SEG_IDLE + 0.05);
+  }
 }
 
 // The nearest obstacle within reach of the straight line from the bot to its
@@ -6694,12 +6749,8 @@ function botControls(r, h) {
   b.t += h;
 
   if (!r.grounded) {
-    if (!b.plan && r.airTime > 0.04) b.plan = planTrick(r, b) || { spin: 0, flip: 0, grab: false };
-    const p = b.plan;
-    if (!p) return inp;
-    if (Math.abs(r.spin) < p.spin - SPIN_RATE * h * 0.5) inp[p.spinDir > 0 ? "left" : "right"] = true;
-    if (Math.abs(r.flip) < p.flip - FLIP_RATE * h * 0.5) inp[p.flipDir > 0 ? "tuck" : "brake"] = true;
-    inp.grab = p.grab && r.airTime > p.grabFrom && r.airTime < p.grabTo;
+    if (!b.plan && r.airTime > 0.04) b.plan = planTrick(r, b) || { start: 0, steps: [], i: 0 };
+    if (b.plan) botAirInput(r, b.plan, inp, h);
     return inp;
   }
   b.plan = null;
@@ -7143,7 +7194,7 @@ function drawMap(place) {
 // line per kind of trick, each updated in place as it grows (a 360 becomes a
 // 540), then turns green with your points if you land it, or red and struck
 // out if you crash.
-const airEl = $("air"), airLbl = $("air-lbl"), airVal = $("air-val"), airList = $("air-list");
+const airEl = $("air"), airLbl = $("air-lbl"), airVal = $("air-val"), airList = $("air-list"), airChain = $("air-chain");
 let airLive = false, airTimer = 0, airLines = {}, airCalls = 0;
 function airTrickAdd(r, part, kind) {
   if (!airLive) {
@@ -7155,6 +7206,7 @@ function airTrickAdd(r, part, kind) {
     airEl.classList.remove("landed", "lost", "side");
     airEl.classList.add("show");
     airLbl.textContent = "TRICK";
+    airChain.textContent = "";
     if (r.takeoffSw) airTrickLine("switch", "Switch");
   }
   airTrickLine(kind, part);
@@ -7192,7 +7244,16 @@ function updateAirTrick() {
   if (!airLive) return;
   // Touched down without the trick being scored (finishing mid-air, say): it doesn't count.
   if (me.grounded) return airTrickEnd("lost");
-  airVal.textContent = fmt(trickPoints({ combo: comboSoFar(me), airTime: me.airTime, sw: me.takeoffSw }));
+  const combo = comboSoFar(me);
+  airVal.textContent = fmt(trickPoints({ combo, airTime: me.airTime, sw: me.takeoffSw }));
+  // The chain bonus, popping each time it goes up.
+  const m = chainMult(combo), chain = m > 1 ? `CHAIN ×${m}` : "";
+  if (airChain.textContent !== chain) {
+    airChain.textContent = chain;
+    airChain.classList.remove("bump");
+    void airChain.offsetWidth; // restart the pop
+    airChain.classList.add("bump");
+  }
 }
 
 let popupTimer = 0;

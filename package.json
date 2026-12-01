@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs src 8137",
+    "serve:dist": "node scripts/serve.mjs dist 8140"
   },
   "devDependencies": {
     "html-minifier-terser": "7.2.0"

@@ -2,6 +2,8 @@
 
 A collection of small games for the browser. Each game is a self-contained folder under `src/` that runs as-is: open its `index.html`, no build needed. Most have no dependencies at all; Powder Run loads Three.js from a CDN.
 
+To play them from a local web server instead, run `npm run serve` and go to http://localhost:8137/. It serves `src/` with caching off, so a reload always picks up your latest edit; `npm run serve:dist` serves the minified build on port 8140.
+
 When the site is published to GitHub Pages, each page is minified first to make it smaller to download. To build the minified copy locally, into `dist/`:
 
 ```
