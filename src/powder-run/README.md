@@ -14,7 +14,7 @@ The menus are full-screen, with big chrome lettering over the course. Behind the
 
 ## Courses
 
-Pick a course when you start a single-player race or host a lobby. Picking one builds it straight away behind the menu, and the game remembers your choice. There are ten, all the same length (4.2 km), and every course has its own bends, kicker layout, obstacles and scenery. No stretch of a course repeats another: the hand-built courses are built stretch by stretch, and on the rest the kickers and features are laid out at random from the course's seed, so they're the same every time you ride it but never repeat down the hill.
+Pick a course when you start a single-player race or host a lobby. Picking one builds it straight away behind the menu, and the game remembers your choice. There are ten, all the same length (about 2.6 miles), and every course has its own bends, kicker layout, obstacles and scenery. No stretch of a course repeats another: the hand-built courses are built stretch by stretch, and on the rest the kickers and features are laid out at random from the course's seed, so they're the same every time you ride it but never repeat down the hill.
 
 | Course | What it's like |
 | ------ | -------------- |
@@ -47,11 +47,11 @@ A hand-built course that keeps asking you to pick a line, in three stretches tha
 A freeride course with no single right line, in three stretches that are each built differently.
 
 - **Crevasses** to jump: one near the top, a field of them below a drop in the middle stretch (the first one off a kicker), and more lower down.
-- **Huge cliff drops** staggered across the bowl, on the left, right and middle, up to 18 m high, and cliff bands right across it. Each has a long shelf leading up to it, so you reach the edge at speed.
+- **Huge cliff drops** staggered across the bowl, on the left, right and middle, up to 60 ft high, and cliff bands right across it. Each has a long shelf leading up to it, so you reach the edge at speed.
 - **Stone pillars** standing all over the bowl to weave between.
 - **Tree glades**, a **tree island** down the middle, **moguls** and **rollers**.
 - **Ice half-pipes**: one down the side in the first stretch, twin pipes either side of a mogul run in the middle one, and one straight down the middle in the last. Carve up the walls to launch.
-- **Three forks**, one per stretch, each a long rib of boulders splitting the bowl in two. In the first and last, one side drops off an 18 m cliff and the other has a kicker and moguls; in the middle one, it's a cliff on one side and a half-pipe on the other.
+- **Three forks**, one per stretch, each a long rib of boulders splitting the bowl in two. In the first and last, one side drops off a 60 ft cliff and the other has a kicker and moguls; in the middle one, it's a cliff on one side and a half-pipe on the other.
 
 Walls and roofs are solid on both hand-built courses. Riding into a rock face or the side of a ledge pushes you along it, and you wipe out if you hit it hard. You can't fly up through the cave's ceiling or the cabin's roof. The ice slabs over the ice cave and the ice tunnel are solid from above too: land on top and you can ride along them, but they're slippery. Your edges hardly bite on ice, so when you turn you keep sliding the way you were going, and braking barely slows you.
 
@@ -59,11 +59,11 @@ Walls and roofs are solid on both hand-built courses. Riding into a rock face or
 
 The odd one out. The run is a river of glowing lava with plates of dark, cooling crust floating on it, and the glow pulses down the hill as it flows. It rides just like snow. The banks are black basalt and ash with the odd glowing crack, lined with burnt trees and boulders. Straight ahead, a volcano erupts the whole way down: lava streams run down its sides, its crater glows and flickers, it throws out glowing lava bombs, and a column of smoke billows out of the top. Embers float up around you instead of falling snow, dark smoke drifts across the flow, and your board throws up orange lava spray. The course has rollers, moguls, cliff drops into the lava, rock kickers, and islands of burnt trees with charred logs still glowing along their tops. It's three times as long as the short courses.
 
-Near the end, the whole valley drops away: a sheer rock face 350 m high runs right across the run. Ride off it and you fall for about five seconds before the lava flow picks up again far below, plenty of time for a long trick if you can land it. Partway down you drop right past a huge red dragon hovering off to one side of the run, beating its wings, swinging its tail and turning its head to watch you go by. A landing that big doesn't turn into a sudden burst of speed: however far you fall, landing adds at most a little speed along the slope.
+Near the end, the whole valley drops away: a sheer rock face 1,150 ft high runs right across the run. Ride off it and you fall for about five seconds before the lava flow picks up again far below, plenty of time for a long trick if you can land it. Partway down you drop right past a huge red dragon hovering off to one side of the run, beating its wings, swinging its tail and turning its head to watch you go by. A landing that big doesn't turn into a sudden burst of speed: however far you fall, landing adds at most a little speed along the slope.
 
 ### Everest
 
-Snowboarding the side of Everest. The whole course is one long, steep face, about twice as steep as the other courses, so you reach well over 100 km/h without even tucking. The banks barely rise either side, so it's an open mountain face rather than a valley, and the camera stays closer to level so you can see the face drop away ahead. The run is wind-packed snow with patches of blue ice. The banks are snow and grey rock, crossed by a band of yellowish rock like Everest's own Yellow Band. Up here the sky is a deep blue, a sea of cloud lies far below with the rest of the Himalaya poking up through it, two neighbouring giants tower on either side, and strings of prayer flags are slung high across the run. Mountain goats stand about in ones, twos and threes on the slopes just past the nets, and partway down a rope team of five climbers is working its way up the face beside the run, roped together, ice axes out. Three goats have wandered right onto the run: they're solid, so ride into one and you wipe out. At the bottom you finish in base camp, with dome tents in every colour, crates and fuel barrels either side of the last stretch and round the flat runout, under more prayer flags. The tents, crates and barrels inside the nets are solid too. Spindrift blows across the slope and a little snow falls. The course has rollers, cliff drops off rock bands, rock kickers and moguls, and no trees. Its par time is 120 seconds.
+Snowboarding the side of Everest. The whole course is one long, steep face, about twice as steep as the other courses, so you reach well over 60 mph without even tucking. The banks barely rise either side, so it's an open mountain face rather than a valley, and the camera stays closer to level so you can see the face drop away ahead. The run is wind-packed snow with patches of blue ice. The banks are snow and grey rock, crossed by a band of yellowish rock like Everest's own Yellow Band. Up here the sky is a deep blue, a sea of cloud lies far below with the rest of the Himalaya poking up through it, two neighbouring giants tower on either side, and strings of prayer flags are slung high across the run. Mountain goats stand about in ones, twos and threes on the slopes just past the nets, and partway down a rope team of five climbers is working its way up the face beside the run, roped together, ice axes out. Three goats have wandered right onto the run: they're solid, so ride into one and you wipe out. At the bottom you finish in base camp, with dome tents in every colour, crates and fuel barrels either side of the last stretch and round the flat runout, under more prayer flags. The tents, crates and barrels inside the nets are solid too. Spindrift blows across the slope and a little snow falls. The course has rollers, cliff drops off rock bands, rock kickers and moguls, and no trees. Its par time is 120 seconds.
 
 ### Sea of Tranquility
 
@@ -128,7 +128,7 @@ Any of them can give you air. Pop an ollie at the top of a bump for more height.
 While you race, the screen shows:
 
 - **Top left:** your race time, in minutes, seconds and hundredths (0'17"29), with your trick points underneath.
-- **Top right:** your speed in km/h.
+- **Top right:** your speed in mph.
 - **Below your rider, in the air:** the trick you're throwing, part by part, under the points it's worth if you land it now.
 - **Bottom right:** your place (1st, 2nd and so on) above a map of the course. The map is a line from S (start) at the bottom to G (goal) at the top, following the course's bends. You're the orange marker with your place in it, and the other riders are dots in their name-tag colours.
 

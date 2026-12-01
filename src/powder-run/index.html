@@ -450,7 +450,7 @@
   <div class="band"><span class="lbl">TIME</span><span class="val" id="time">0'00"00</span></div>
   <div class="band sub"><span class="lbl">TRICKS</span><span class="val" id="tricks">0</span></div>
 </div>
-<div id="speedo" class="race-hud"><div class="band"><span class="val" id="speed">0</span><span class="lbl">km/h</span></div></div>
+<div id="speedo" class="race-hud"><div class="band"><span class="val" id="speed">0</span><span class="lbl">mph</span></div></div>
 <div id="course-map" class="race-hud"><div id="pos">1<small>st</small></div><canvas id="map"></canvas></div>
 <!-- The course's song, when it has one: credit, link and the playing video. -->
 <div id="yt">
@@ -518,6 +518,7 @@ import * as THREE from "three";
 // Course definition. Downhill is +Z. The terrain is a pure function of (x, z),
 // which both the mesh and the physics sample, so they always agree.
 // ---------------------------------------------------------------------------
+const MPH = 3600 / 1609.344; // miles an hour in one metre a second (the speedometer reads in mph)
 const SECTION_LEN = 1400;  // metres in one section of a course (a level's `sections` sets how many)
 let COURSE_LEN = SECTION_LEN; // metres from start to the finish line (set per level)
 const RUNOUT = 180;        // flat-ish area past the finish
@@ -7129,7 +7130,7 @@ function updateHUD() {
   chargeEl.firstElementChild.style.width = `${me.charge * 100}%`;
   if (!racing) return;
   timeEl.textContent = fmtRaceTime(me.finished ? me.finishTime : raceTime);
-  speedEl.textContent = Math.round(Math.hypot(me.vx, me.vz) * 3.6);
+  speedEl.textContent = Math.round(Math.hypot(me.vx, me.vz) * MPH); // m/s to miles an hour
   tricksEl.textContent = fmt(me.trickScore);
   updateAirTrick();
   const place = standings().indexOf(me) + 1;
