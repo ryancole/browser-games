@@ -38,11 +38,16 @@ There are five, each three laps of its own loop (about 0.7 miles a lap). Every c
 ## How to play
 
 - Solo, you race three bots: Marina, Kai and Reef, from easiest to hardest. Your place is shown on the race screen, and the results screen lists the finishing order, filling in live as other riders cross the line. Riders pass through each other, but not through each other's wakes.
-- The throttle is open unless you hold **Shift**, which eases right off (for surface stunts). Steer with **← →**. Lean forward (**↑**) for a little more top speed; lean back (**↓**) to ease off, turn tighter and let the tail slide.
+- **Throttle:** hold **Space** to go. Let go and the hull drops off the plane and slows quickly. The jet is what steers a jet ski, so you need the throttle to turn well: coasting, it barely answers the bars.
+- **Steer** with **← →**. The hull has weight: it takes a moment to start turning and to straighten up again.
+- **Your weight:** lean forward (**↑**) for a little more top speed and a flatter launch; lean back (**↓**) to turn tighter and launch higher off a ramp.
+- **Slide** (**Shift**): a looser turn. The grip goes, the tail swings out, and you turn much harder, but you lose more speed doing it.
+- **Dig in** (**Z**): pushes the hull down into the water. It soaks up the bounce on rough water, keeps you lower off waves, cuts a ramp jump short and brings you down sooner in the air. It costs a little speed.
 - **Gates:** pairs of buoys across the course, one every hundred metres or so. The next one's buoys glow yellow for you. Ride between them and your power goes up a pip; there are five, each worth 5% more top speed. Miss a gate and you lose two pips. Each gate is worth 50 points, or 100 at full power.
 - **Booms:** lines of floats down both sides keep you on the course. Ride into one and you're turned along it and slowed a little. You can't jump over them.
-- **Ramps:** floating ramps out on the course. Ride up one lined up with it and it launches you. Waves and wakes launch you too.
-- **Hop:** hold **Space** to crouch and charge, then let go to pop off the water.
+- **Ramps:** floating ramps out on the course. Ride up one lined up with it and it launches you. How high and far depends on your speed, the ramp's angle and your weight at the lip: lean back for more height, forward for a flatter jump, or dig in to keep it short. Waves and wakes launch you too, the same way.
+- **In the air** you're not on rails. **↑** tips the nose down and **↓** lifts it (the nose stops where you let go), and **← →** swing the craft round a little, so you can line up your landing.
+- **Landing:** come down flat or a little nose up and you keep nearly all your speed. Nose down and you dig in and lose a lot; tail first or tipped over costs some and rocks the hull. Land too far off (upside down, on your side, nose or tail way up, or facing sideways) and you're thrown off.
 - Anything solid (islands, boats, quays, rocks, pilings, ice) throws you off if you hit it fast; slower, you bounce off. Buoys just knock you aside.
 - When you wipe out you're thrown off and land in the water beside your craft. A couple of seconds later you're back on, in the middle of the course where you came off, a little slower and a pip of power down.
 - Go the wrong way round for a moment and **WRONG WAY** flashes up.
@@ -66,16 +71,16 @@ Let go at the right moment. To land you have to be the right way up and pointing
 
 Each course has one big, steep ramp, which gives enough air for a Double Flip; a Triple needs top speed and a big ramp or a big wave.
 
-**On the water.** Hold **Shift** to ease right off the throttle, then:
+**On the water.** Let go of the throttle, then:
 
-| Gesture (holding Shift) | Stunt | Points |
+| Gesture (off the throttle) | Stunt | Points |
 | ----------------------- | ----- | ------ |
 | ↓, then hold ↑ | Handstand on the handlebars | 300 after a second, then 200 a second more, up to 1,500 |
 | A clockwise sweep round the arrow keys (↑ → ↓, or any three in a row that way) | Riding Backwards: turned round on the seat, arms out | 400, rising to 750 |
 | A counterclockwise sweep (↑ ← ↓…), then hold ↑ | Ride Standing | 400, rising to 700 |
 | A counterclockwise sweep, then hold ↓ | Somersault: up off the seat, over backwards and back onto your feet | 550 |
 
-A surface stunt lasts while you keep holding Shift (and ↑, for a handstand or riding standing), and scores when you let go. You can't steer while you're doing one, and you coast because the throttle is off.
+A surface stunt lasts until you open the throttle again (or let go of ↑, for a handstand or riding standing), and scores when it ends. You can't steer while you're doing one, and you coast.
 
 The stunt builds up in a list under your craft as you complete each part, with what it's worth if you land it now. Land it and the list turns green with your points; wipe out and it turns red and is struck out. An announcer calls out each stunt as you complete it and reacts to your landings and wipeouts, using the browser's built-in text-to-speech. Turn it off with the **Voice** button or `V`.
 
@@ -123,8 +128,9 @@ Up to 8 riders can race in a lobby, with the host's choice of 0 to 3 bots fillin
 | Lean forward | `↑` or `W` | FWD |
 | Lean back | `↓` or `S` | BACK |
 | Stunts in the air | Gestures on the arrow keys (see [Tricks](#tricks)) | The same on ◀ ▶ FWD BACK |
-| Hold & let go to hop | `Space` or `K` | HOP |
-| Ease off the throttle, for surface stunts | `Shift`, `J` or `X` | STUNT |
+| Throttle (hold) | `Space` or `K` | GAS |
+| Slide | `Shift` or `L` | SLIDE |
+| Dig in | `Z` or `J` | DIG |
 | Start / race again | `Enter` | Start button |
 | Restart (host only in a lobby) | `R` | Restart button |
 | Toggle sound · music · announcer | `M` · `N` · `V` | Sound, Music and Voice buttons |

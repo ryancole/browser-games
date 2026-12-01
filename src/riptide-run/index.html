@@ -178,12 +178,6 @@
     text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
     pointer-events: none;
   }
-  #charge {
-    position: fixed; bottom: 24%; left: 50%; transform: translateX(-50%);
-    width: 120px; height: 8px; border-radius: 4px; overflow: hidden;
-    background: rgba(10, 17, 25, 0.6); opacity: 0; transition: opacity 0.15s;
-  }
-  #charge div { height: 100%; width: 0; background: #ffd84f; }
   #panel {
     position: fixed; inset: 0;
     display: flex; align-items: center; justify-content: center;
@@ -482,8 +476,9 @@
     <li data-k="steer"><span class="kc"><kbd>←</kbd><kbd>→</kbd></span><span class="what"></span></li>
     <li data-k="up"><span class="kc"><kbd>↑</kbd></span><span class="what"></span></li>
     <li data-k="down"><span class="kc"><kbd>↓</kbd></span><span class="what"></span></li>
-    <li data-k="jump"><span class="kc"><kbd>Space</kbd></span><span class="what"></span></li>
-    <li data-k="stunt"><span class="kc"><kbd>Shift</kbd></span><span class="what"></span></li>
+    <li data-k="gas"><span class="kc"><kbd>Space</kbd></span><span class="what"></span></li>
+    <li data-k="slide"><span class="kc"><kbd>Shift</kbd></span><span class="what"></span></li>
+    <li data-k="dig"><span class="kc"><kbd>Z</kbd></span><span class="what"></span></li>
     <li data-k="restart"><span class="kc"><kbd>R</kbd></span><span class="what">Restart</span></li>
   </ol>
   <div class="keys-foot"><kbd>H</kbd> <span id="keys-toggle">hide controls</span></div>
@@ -516,7 +511,6 @@
 <div id="popup"></div>
 <div id="warn">WRONG WAY</div>
 <div id="count"></div>
-<div id="charge"><div></div></div>
 
 <div id="touch">
   <div class="grp">
@@ -526,8 +520,9 @@
   </div>
   <div class="grp">
     <button data-t="up">FWD</button>
-    <button data-t="stunt">STUNT</button>
-    <button data-t="jump">HOP</button>
+    <button data-t="dig">DIG</button>
+    <button data-t="slide">SLIDE</button>
+    <button data-t="gas">GAS</button>
   </div>
 </div>
 
@@ -2252,7 +2247,6 @@ const sfx = {
   gate: () => blip([[988, 0.06], [1480, 0.12]], { type: "triangle", gain: 0.12 }),
   maxPower: () => blip([[784, 0.07], [988, 0.07], [1175, 0.07], [1568, 0.2]], { type: "triangle", gain: 0.12 }),
   miss: () => blip([[220, 0.3]], { type: "sawtooth", gain: 0.07, slide: true }),
-  hop: () => blip([[260, 0.1]], { type: "triangle", gain: 0.12, rise: true }),
   land: (k = 1) => noise(0.35 + 0.3 * k, 0.25 * k, 900),
   splash: () => noise(0.5, 0.3, 1400),
   trick: () => blip([[660, 0.06], [880, 0.06], [1320, 0.14]], { gain: 0.06 }),
@@ -2270,7 +2264,8 @@ function updateAudio() {
   const r = me, speed = Math.hypot(r.vx, r.vz);
   const on = racing && r.crashT <= 0;
   const inAir = !r.grounded;
-  const rev = on ? (state === "countdown" ? 0.25 : clamp(speed / 26, 0, 1.2) + (inAir ? 0.35 : 0)) : 0;
+  const gas = readInput().gas ? 1 : 0;
+  const rev = on ? clamp(speed / 26, 0, 1.1) * 0.7 + gas * 0.35 + (inAir && gas ? 0.3 : 0) : 0;
   engOsc.frequency.setTargetAtTime(48 + rev * 70, t, 0.08);
   engOsc2.frequency.setTargetAtTime(24.3 + rev * 35, t, 0.08);
   engFilter.frequency.setTargetAtTime(300 + rev * 1600, t, 0.1);
@@ -2380,7 +2375,7 @@ function toggleVoice() {
 // Input
 // ---------------------------------------------------------------------------
 const keys = new Set();
-const touch = { left: false, right: false, up: false, down: false, stunt: false, jump: false };
+const touch = { left: false, right: false, up: false, down: false, gas: false, dig: false, slide: false };
 const has = (...codes) => codes.some((c) => keys.has(c));
 function readInput() {
   const left = has("ArrowLeft", "KeyA") || touch.left, right = has("ArrowRight", "KeyD") || touch.right;
@@ -2388,8 +2383,9 @@ function readInput() {
     steer: (right ? 1 : 0) - (left ? 1 : 0),
     up: has("ArrowUp", "KeyW") || touch.up,
     down: has("ArrowDown", "KeyS") || touch.down,
-    jump: has("Space", "KeyK") || touch.jump,
-    stunt: has("ShiftLeft", "ShiftRight", "KeyJ", "KeyX") || touch.stunt,
+    gas: has("Space", "KeyK") || touch.gas,
+    dig: has("KeyZ", "KeyJ") || touch.dig,
+    slide: has("ShiftLeft", "ShiftRight", "KeyL") || touch.slide,
   };
 }
 const GAME_KEYS = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space"]);
@@ -2446,7 +2442,7 @@ const BOTS = [
 ];
 // Grid places behind the start line: [metres back, across].
 const GRID = [[14, -4], [14, 4], [14, -12], [14, 12], [24, -4], [24, 4], [24, -12], [24, 12]];
-const NO_INPUT = Object.freeze({ steer: 0, up: false, down: false, jump: false, stunt: false });
+const NO_INPUT = Object.freeze({ steer: 0, up: false, down: false, gas: false, dig: false, slide: false });
 
 function newRider(e, isMe) {
   const look = LOOKS[e.look] || LOOKS[0];
@@ -2511,7 +2507,7 @@ function resetRider(r) {
     heading: Math.atan2(p.tx, p.tz), pitch: 0, roll: 0, pitchV: 0, rollV: 0,
     grounded: true, onRamp: null, airTime: 0, sub: [0, 0, 0, 0], bowSub: 0,
     ti: n.i, s: n.s, u: n.u, prog: -back, gateK: 0, power: 0, gateScore: 0, gatesHit: 0, lapShown: 1,
-    charge: 0, jumpPrev: false, air: null, surf: null, ges: null, subT: 0, poseId: "ride",
+    yawV: 0, thr: 0, air: null, surf: null, ges: null, subT: 0, poseId: "ride",
     crashT: 0, crash: null, trickScore: 0, finished: false, finishTime: 0, inp: NO_INPUT, net: null, netRaw: null,
     wrongT: 0, lean: 0, wake: 0,
   });
@@ -2520,14 +2516,14 @@ function resetRider(r) {
 
 // What a browser sends about the riders it runs, about 15 times a second.
 const r2 = (v) => Math.round(v * 100) / 100;
-const NET_KEYS = ["x", "y", "z", "vx", "vy", "vz", "h", "p", "rl", "g", "c", "pw", "po", "st", "pr", "ts", "gs", "fin", "ft", "ch"];
+const NET_KEYS = ["x", "y", "z", "vx", "vy", "vz", "h", "p", "rl", "g", "c", "pw", "po", "st", "pr", "ts", "gs", "fin", "ft"];
 function packRider(r) {
   if (r.remote) return r.netRaw;
   return {
     id: r.id, x: r2(r.x), y: r2(r.y), z: r2(r.z), vx: r2(r.vx), vy: r2(r.vy), vz: r2(r.vz),
     h: r2(r.heading), p: r2(r.pitch), rl: r2(r.roll), g: r.grounded ? 1 : 0, c: r2(r.crashT), pw: r.power,
     po: POSE_IDS.indexOf(r.poseId), st: Math.round((r.inp.steer || 0) * 100), pr: r2(r.prog),
-    ts: r.trickScore, gs: r.gateScore, fin: r.finished ? 1 : 0, ft: r2(r.finishTime), ch: r2(r.charge),
+    ts: r.trickScore, gs: r.gateScore, fin: r.finished ? 1 : 0, ft: r2(r.finishTime),
   };
 }
 function applyNet(r, s) {
@@ -2557,7 +2553,7 @@ function followNet(r, dt) {
   r.heading += wrapAngle(n.h - r.heading) * ka;
   r.pitch += wrapAngle(n.p - r.pitch) * ka;
   r.roll += wrapAngle(n.rl - r.roll) * ka;
-  r.grounded = !!n.g; r.charge = n.ch;
+  r.grounded = !!n.g;
   r.poseId = POSE_IDS[n.po] || "ride";
   const was = r.crashT > 0;
   r.crashT = n.c;
@@ -2653,8 +2649,12 @@ function stepRider(r, h, inp) {
     const R = r.onRamp;
     r.onRamp = null;
     const vf = Math.max(0, r.vx * R.tx + r.vz * R.tz);
-    leaveWater(r, vf * R.tan * 1.05 + 1.2);
-    r.pitch = Math.atan(R.tan) * 0.9;
+    // The launch comes from your speed, the ramp's angle and your weight at the lip:
+    // leaning back throws you higher, leaning forward flatter, and digging in cuts it short.
+    const lean = inp.down ? 0.08 : inp.up ? -0.08 : 0;
+    const ang = Math.atan(R.tan) + lean;
+    leaveWater(r, (vf * Math.tan(ang) * 1.05 + 1.2) * (inp.dig ? 0.55 : 1));
+    r.pitch = ang * 0.9 + lean;
   }
   if (!support) {
     let fy = 0, tp = 0, tr = 0, any = false;
@@ -2672,7 +2672,8 @@ function stepRider(r, h, inp) {
       if (d > 0) {
         const vyp = r.vy + P.a * r.pitchV - P.b * r.rollV;
         const speed = Math.hypot(r.vx, r.vz);
-        let f = BUOY_K * Math.min(d, 0.9) * (1 + speed * speed / 900) - BUOY_C * (vyp - rise);
+        const dig = inp.dig ? 1 : 0;
+        let f = BUOY_K * (1 - 0.25 * dig) * Math.min(d, 0.9) * (1 + speed * speed / (900 + 900 * dig)) - BUOY_C * (1 + 1.5 * dig) * (vyp - rise);
         f = Math.max(f, -3);
         // Straight after a dive the hull keeps going under before it bobs back up.
         if (r.subT > 0.3) f *= 0.1;
@@ -2684,20 +2685,21 @@ function stepRider(r, h, inp) {
       if (!r.grounded) land(r, false);
       r.grounded = true;
     } else if (r.grounded && !r.onRamp) {
-      // Every point has come out of the water: airborne.
-      leaveWater(r, r.vy);
+      // Every point has come out of the water: airborne. Digging in keeps you lower.
+      leaveWater(r, inp.dig ? Math.min(r.vy, r.vy * 0.5) : r.vy);
     }
     // (In the air, airStep does the gravity.)
     if (r.grounded) r.vy += (fy - G) * h;
     if (r.grounded) {
       const speed = Math.hypot(r.vx, r.vz);
-      // Pitch: buoyancy, plus nose up at planing speed, leaning forward or back.
-      const lean = inp.up ? -0.1 : inp.down ? 0.2 : 0;
-      const pitchT = 0.05 * Math.min(1, speed / 15) + lean;
-      r.pitchV += (tp * PITCH_K + 60 * (pitchT - r.pitch) - 6 * r.pitchV) * h;
-      // Roll: buoyancy, plus leaning into the turn.
-      const leanT = inp.steer * 0.42 * Math.min(1, speed / 10) * (inp.down ? 1.3 : 1);
-      r.rollV += (tr * ROLL_K + 110 * (leanT - r.roll) - 9 * r.rollV) * h;
+      // Pitch: buoyancy, plus nose up under power at planing speed, and your weight
+      // forward or back (digging in pushes the nose down too).
+      const lean = (inp.up ? -0.1 : inp.down ? 0.2 : 0) - (inp.dig ? 0.08 : 0);
+      const pitchT = 0.06 * Math.min(1, speed / 15) * r.thr + lean;
+      r.pitchV += (tp * PITCH_K + 60 * (pitchT - r.pitch) - (inp.dig ? 12 : 6) * r.pitchV) * h;
+      // Roll: buoyancy, plus leaning into the turn (further in a slide).
+      const leanT = inp.steer * 0.42 * Math.min(1, speed / 10) * (inp.slide ? 1.35 : 1) * (0.5 + 0.5 * r.thr);
+      r.rollV += (tr * ROLL_K + 110 * (leanT - r.roll) - (inp.dig ? 14 : 9) * r.rollV) * h;
       r.pitch += r.pitchV * h; r.roll += r.rollV * h;
       if (r.subT <= 0) r.pitch = clamp(r.pitch, -0.6, 0.8);
       r.roll = clamp(r.roll, -0.9, 0.9);
@@ -2714,7 +2716,6 @@ function stepRider(r, h, inp) {
   }
   if (r.onRamp) rampStep(r, h);
   if (!r.grounded) airStep(r, h, inp);
-  handleHop(r, inp);
   r.x += r.vx * h; r.y += r.vy * h; r.z += r.vz * h;
   checkBooms(r);
   checkObstacles(r);
@@ -2729,23 +2730,27 @@ function waterStep(r, h, inp, wH) {
   let vf = r.vx * sh + r.vz * ch, vr = -r.vx * ch + r.vz * sh;
   const speed = Math.hypot(r.vx, r.vz);
   const intake = r.sub[1] > -0.1;
-  // No throttle on the grid, and you coast to a stop after the finish.
-  // Holding Shift eases right off, for surface stunts.
-  const throttle = state === "countdown" || (r.finished && !attract) || inp.stunt ? 0 : inp.down ? 0.35 : 1;
+  // You have to hold the throttle. None on the grid, and you coast after the finish.
+  const gas = inp.gas && state !== "countdown" && !(r.finished && !attract) ? 1 : 0;
+  r.thr += (gas - r.thr) * (1 - Math.exp(-6 * h));
   const vmax = vmaxOf(r) * (inp.up ? 1.03 : 1);
-  if (intake && throttle) vf += ACCEL * (throttle - (vf / vmax) ** 2 * Math.sign(vf)) * h * (vf > vmax ? 3 : 1);
-  vf -= (0.03 * vf + 0.0015 * vf * Math.abs(vf)) * h;
+  if (intake && r.thr > 0.01) vf += ACCEL * (r.thr - (vf / vmax) ** 2 * Math.sign(vf)) * h * (vf > vmax ? 3 : 1);
+  // Water drag, more off the throttle (the hull drops off the plane) and more again dug in.
+  vf -= ((0.03 + 0.22 * (1 - r.thr) + (inp.dig ? 0.12 : 0)) * vf + 0.0015 * vf * Math.abs(vf)) * h;
   // Stuffing the nose into a wave.
   if (r.bowSub > 0.55) vf *= 1 - Math.min(0.9, (r.bowSub - 0.55) * 2.2) * h * 3;
-  // Steering: tightest at middling speeds; leaning back turns harder and lets the tail slide.
-  const turn = TURN * Math.min(1, speed / 5) * (1 - 0.3 * Math.min(1, speed / 30)) * (inp.down ? 1.45 : 1);
-  r.heading -= inp.steer * turn * h;
-  const grip = inp.down ? 2.2 : 5.5;
+  // Steering comes from the jet, so it needs the throttle: coasting, it barely turns.
+  // Tightest at middling speeds; leaning back turns harder; a slide turns harder still and lets the tail go.
+  const turn = TURN * Math.min(1, speed / 5) * (1 - 0.3 * Math.min(1, speed / 30)) * (0.25 + 0.75 * r.thr)
+    * (inp.down ? 1.25 : 1) * (inp.slide ? 1.5 : 1);
+  // The hull has weight: it takes a moment to start and stop turning.
+  r.yawV += (-inp.steer * turn - r.yawV) * (1 - Math.exp(-(inp.slide ? 5 : 7) * h));
+  r.heading += r.yawV * h;
+  const grip = inp.slide ? 1.6 : inp.down ? 4.2 : inp.dig ? 7.5 : 5.5;
   const vr0 = vr;
   vr *= Math.exp(-grip * h);
-  vf += Math.abs(vr0 - vr) * 0.55; // the keel turns sideways slide into forward speed
+  vf += Math.abs(vr0 - vr) * (inp.slide ? 0.3 : 0.55); // the keel turns sideways slide into forward speed (less of it in a slide)
   sh = Math.sin(r.heading); ch = Math.cos(r.heading);
-  // Recompose along the new heading, keeping the slide.
   r.vx = sh * vf - ch * vr; r.vz = ch * vf + sh * vr;
   // Surfing: the water's slope pulls you downhill.
   const slopeA = (wH[0] - wH[1]) / (HULL[0].a - HULL[1].a), slopeB = (wH[3] - wH[2]) / (HULL[3].b - HULL[2].b);
@@ -2775,7 +2780,7 @@ function rampStep(r, h) {
 // Let go at the right moment: land upside down, on your side, nose up or
 // facing sideways and you're thrown off.
 //
-// On the water, hold Shift to ease off the throttle, then:
+// On the water, let go of the throttle, then:
 //   ↓ then hold ↑          Handstand (points build the longer you hold it)
 //   a clockwise sweep (↑ → ↓ …)            Riding Backwards
 //   a counterclockwise sweep (↑ ← ↓ …), then hold ↑   Ride Standing
@@ -2867,7 +2872,8 @@ function stuntHeld(r, inp, cur) {
 }
 function airStep(r, h, inp) {
   r.airTime += h;
-  r.vy -= G * h;
+  // Digging in brings you down sooner.
+  r.vy -= G * (inp.dig ? 1.7 : 1) * h;
   const drag = Math.exp(-0.03 * h);
   r.vx *= drag; r.vz *= drag;
   const A = r.air;
@@ -2905,13 +2911,21 @@ function airStep(r, h, inp) {
       if (cur.kind === "roll") r.rollV *= 0.15;
     }
   }
+  // Between stunts you steer the craft in the air with your weight: ↑ tips the
+  // nose down, ↓ lifts it, ← → swing it round a little, to line up a landing.
+  const free = !A.cur;
+  const pitchCtl = free ? (inp.up ? -1 : 0) + (inp.down ? 1 : 0) : 0;
+  if (free && inp.steer) { const d = -inp.steer * 0.9 * h; r.heading += d; }
   // Otherwise the nose drifts gently toward the line you're flying along and the
   // hull back toward level. Only a nudge: it won't finish a flip or roll for you.
-  if (!flipping) {
+  if (pitchCtl) { r.pitchV += (pitchCtl * 1.1 - r.pitchV) * 6 * h; r.pitchCtlT = 0.3; }
+  else if (!flipping) {
     const vh = Math.hypot(r.vx, r.vz);
     const want = clamp(Math.atan2(r.vy, Math.max(vh, 1)) * 0.5, -0.45, 0.35);
     const err = wrapAngle(want - r.pitch);
-    r.pitchV += ((Math.abs(err) < 0.7 ? err * 7 : 0) - r.pitchV * 4) * h;
+    // Straight after you let go of ↑ or ↓ the nose stops where you left it.
+    r.pitchCtlT = Math.max(0, (r.pitchCtlT || 0) - h);
+    r.pitchV += ((Math.abs(err) < 0.7 && !r.pitchCtlT ? err * 4 : 0) - r.pitchV * (r.pitchCtlT ? 14 : 4)) * h;
   }
   if (!rolling) {
     const err = -wrapAngle(r.roll);
@@ -2988,8 +3002,22 @@ function land(r, onRamp) {
     splash(r.x, r.y, r.z, 120, 6, r.vx, r.vz);
   } else if (r.vy < -2) r.vy *= 0.3;
   r.pitch = wrapAngle(r.pitch); r.roll = wrapAngle(r.roll); r.heading = wrapAngle(r.heading);
-  const loss = 1 - 0.35 * (yawErr / LAND_YAW) ** 2;
-  r.vx *= loss; r.vz *= loss;
+  // Flat or a little nose up keeps your speed. Nose down digs in and slows you,
+  // slapping down tail first or tipped over costs some too, and so does landing
+  // off line. A tipped landing also rocks the hull.
+  let keep = 1;
+  if (!diving) {
+    if (pe < -0.1) keep -= Math.min(0.5, (-pe - 0.1) * 0.8);
+    if (pe > 0.35) keep -= Math.min(0.35, (pe - 0.35) * 0.6);
+    keep -= Math.min(0.3, Math.abs(re) * 0.35);
+    keep -= Math.min(0.05, Math.max(0, impact - 9) * 0.004);
+    r.rollV += re * 5;
+    if (pe < -0.1) r.pitchV -= 2;
+  }
+  keep -= 0.35 * (yawErr / LAND_YAW) ** 2;
+  r.vx *= keep; r.vz *= keep;
+  r.yawV = 0;
+  if (r.isPlayer && keep < 0.8 && t > 0.5) showPopup("ROUGH LANDING", "", true);
   if (t < 0.3) return;
   const { parts, pts } = trickParts(r, true, A);
   if (!parts.length) return;
@@ -3006,7 +3034,7 @@ function land(r, onRamp) {
 function surfaceStep(r, h, inp) {
   const g = r.ges;
   if (!r.surf) {
-    if (!inp.stunt || r.bot || inp.hold != null) return;
+    if (inp.gas || r.bot || inp.hold != null || state !== "run") return;
     const k = surfaceGesture(g);
     if (!k) return;
     g.used = k.at;
@@ -3020,7 +3048,7 @@ function surfaceStep(r, h, inp) {
     if (r.isPlayer) { airTrickAdd("surf", SURF_NAME[S.kind]); announceInAir(SURF_NAME[S.kind]); sfx.trick(); }
   }
   if (S.kind === "sault") { if (S.t >= SAULT_T) endSurface(r, true); return; }
-  const keep = inp.stunt && (S.kind === "back" || g.held.U);
+  const keep = !inp.gas && (S.kind === "back" || g.held.U);
   if (!keep) endSurface(r, true);
 }
 const minSurf = (kind) => (kind === "hand" ? 1 : kind === "sault" ? SAULT_T : 0.8);
@@ -3042,22 +3070,6 @@ function endSurface(r, score) {
   if (r.isPlayer) { airTrickEnd("landed", pts, [SURF_NAME[S.kind]]); announceTrick([SURF_NAME[S.kind]], pts, true); sfx.trick(); }
 }
 
-// --- Hops: hold jump to crouch and charge, let go to pop off the water ------------------
-function handleHop(r, inp) {
-  const j = inp.jump && canControl(r);
-  if (r.grounded && !r.onRamp) {
-    if (j) r.charge = Math.min(1, r.charge + STEP * 1.6);
-    else if (r.jumpPrev && r.charge > 0) {
-      r.vy = Math.max(r.vy, 0) + 3.2 + 4.3 * r.charge;
-      r.pitchV += 1.5;
-      r.charge = 0;
-      if (r.isPlayer) sfx.hop();
-      ripAdd(r.x, r.z, -0.2, 0.5);
-    }
-  } else r.charge = 0;
-  r.jumpPrev = j;
-}
-
 // --- Crashing: thrown off, then back on a moment later ---------------------------------------
 function crash(r) {
   if (r.crashT > 0) return;
@@ -3065,7 +3077,6 @@ function crash(r) {
   r.air = null; r.onRamp = null; r.subT = 0;
   if (r.surf) endSurface(r, false);
   r.poseId = "crash";
-  r.charge = 0;
   throwRider(r);
   splash(r.x, r.y, r.z, 80, 5, r.vx, r.vz);
   ripSplash(r.x, r.z, 0.5, 2);
@@ -3122,7 +3133,7 @@ function respawn(r) {
   r.x = p.x; r.z = p.z; r.y = waterH(p.x, p.z) - 0.25;
   r.heading = Math.atan2(p.tx, p.tz);
   r.vx = p.tx * 9; r.vz = p.tz * 9; r.vy = 0;
-  r.pitch = r.roll = r.pitchV = r.rollV = 0;
+  r.pitch = r.roll = r.pitchV = r.rollV = r.yawV = 0;
   r.grounded = true; r.onRamp = null; r.air = null; r.poseId = "ride";
   r.power = Math.max(0, r.power - 1);
 }
@@ -3269,7 +3280,7 @@ function emitSpray(r, dt) {
 // throw a trick off anything with enough air.
 // ---------------------------------------------------------------------------
 function botControls(r, h) {
-  const b = r.bot, inp = { steer: 0, up: false, down: false, jump: false, stunt: false };
+  const b = r.bot, inp = { steer: 0, up: false, down: false, gas: true, dig: false, slide: false };
   if (r.crashT > 0) return inp;
   if (!r.grounded) return botAir(r, inp);
   b.plan = null;
@@ -3305,7 +3316,8 @@ function botControls(r, h) {
   const want = Math.atan2(p.x - r.x, p.z - r.z);
   const err = wrapAngle(want - r.heading);
   inp.steer = clamp(-err * 2.6, -1, 1);
-  inp.down = Math.abs(err) > 0.7 && speed > 10;
+  inp.down = Math.abs(err) > 0.35 && speed > 8;
+  inp.slide = Math.abs(err) > 0.75 && speed > 12;
   inp.up = Math.abs(err) < 0.1 && b.skill > 0.6;
   return inp;
 }
@@ -3470,9 +3482,10 @@ function updateRider(r, dt) {
   let target = POSES[r.poseId] || POSES.ride;
   if (target === POSES.ride) {
     const i = r.inp || NO_INPUT;
-    ridePose.lean = 0.35 + (i.up ? 0.2 : 0) - (i.down ? 0.3 : 0) + (r.charge || 0) * 0.35;
-    ridePose.tx = 0.25 + (r.charge || 0) * 0.3;
-    ridePose.sx = 0.9 + (r.charge || 0) * 0.4;
+    const dig = i.dig ? 1 : 0;
+    ridePose.lean = 0.35 + (i.up ? 0.2 : 0) - (i.down ? 0.3 : 0) + dig * 0.3;
+    ridePose.tx = 0.25 + dig * 0.25;
+    ridePose.sx = 0.9 + dig * 0.35;
     target = ridePose;
   }
   if (r.poseId !== r.poseShown) { r.poseShown = r.poseId; r.poseT = 0; }
@@ -3601,7 +3614,7 @@ function updateAttractCamera(dt) {
 // ---------------------------------------------------------------------------
 const $ = (id) => document.getElementById(id);
 const timeEl = $("time"), speedEl = $("speed"), tricksEl = $("tricks"), gatesEl = $("gates"), posEl = $("pos"), lapEl = $("lap"), powerEl = $("power");
-const countEl = $("count"), popupEl = $("popup"), chargeEl = $("charge"), warnEl = $("warn");
+const countEl = $("count"), popupEl = $("popup"), warnEl = $("warn");
 const panel = $("panel"), card = $("card"), muteBtn = $("mute"), musicBtn = $("music"), voiceBtn = $("voice"), restartBtn = $("restart"), leaveTopBtn = $("leave-lobby");
 const fmt = (n) => n.toLocaleString("en-US");
 const ordinal = (n) => n + (n > 3 && n < 21 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
@@ -3613,10 +3626,10 @@ function fmtRaceTime(t) {
 
 // The controls on the left: what each key does where you are now.
 const KEY_HINTS = {
-  water: { steer: "Steer", up: "Lean forward: a little faster", down: "Lean back: turn tighter", jump: "Hold & let go: hop", stunt: "Hold: ease off, for surface stunts" },
-  surf: { steer: "Clockwise sweep: ride backwards", up: "↓ then ↑: handstand · sweep ↺ then ↑: stand", down: "Sweep ↺ then ↓: somersault", jump: "—", stunt: "Let go to stop" },
-  air: { steer: "Tap one way, hold the other: barrel roll", up: "↑ then hold ↓: flip · ↓ then ↑: dive", down: "Hold longer: double, triple", jump: "—", stunt: "↑ with ← →, then hold ↓: helicopter" },
-};
+  water: { steer: "Steer (needs throttle)", up: "Lean forward: a little faster", down: "Lean back: turn tighter, launch higher", gas: "Hold: throttle", slide: "Slide: a looser, drifting turn", dig: "Dig in: less bounce, lower jumps" },
+  surf: { steer: "Clockwise sweep: ride backwards", up: "↓ then ↑: handstand · sweep ↺ then ↑: stand", down: "Sweep ↺ then ↓: somersault", gas: "Press to stop the stunt", slide: "—", dig: "—" },
+  air: { steer: "Turn · tap one way, hold the other: barrel roll", up: "Nose down · then hold ↓: flip", down: "Nose up · ↓ then ↑: dive", gas: "—", slide: "—", dig: "Come down sooner" },
+}
 const keysEl = $("keys"), keysToggle = $("keys-toggle");
 const keyLines = Object.fromEntries([...keysEl.querySelectorAll("li")].map((li) => [li.dataset.k, li]));
 let keysWhere = "", keysFolded = store.get("riptiderun-keys") === "hidden";
@@ -3629,13 +3642,13 @@ function foldKeys(fold) {
 foldKeys(keysFolded);
 function updateKeys() {
   if (keysFolded) return;
-  const where = !me.grounded ? "air" : me.inp?.stunt || me.surf ? "surf" : "water";
+  const where = !me.grounded ? "air" : me.surf || (state === "run" && !me.inp?.gas && Math.hypot(me.vx, me.vz) < 12) ? "surf" : "water";
   if (where !== keysWhere) {
     keysWhere = where;
     for (const [k, text] of Object.entries(KEY_HINTS[where])) keyLines[k].querySelector(".what").textContent = text;
   }
   const i = readInput();
-  const held = { steer: i.steer !== 0, up: i.up, down: i.down, jump: i.jump, stunt: i.stunt, restart: keys.has("KeyR") };
+  const held = { steer: i.steer !== 0, up: i.up, down: i.down, gas: i.gas, slide: i.slide, dig: i.dig, restart: keys.has("KeyR") };
   for (const k in held) if (keyLines[k].classList.contains("on") !== held[k]) keyLines[k].classList.toggle("on", held[k]);
 }
 
@@ -3643,8 +3656,6 @@ let hudPlace = 0, hudPower = -1;
 function updateHUD() {
   const racing = state === "countdown" || state === "run";
   document.body.classList.toggle("racing", racing);
-  chargeEl.style.opacity = me.charge > 0 ? 1 : 0;
-  chargeEl.firstElementChild.style.width = `${me.charge * 100}%`;
   if (!racing) return;
   timeEl.textContent = fmtRaceTime(me.finished ? me.finishTime : raceTime);
   speedEl.textContent = Math.round(Math.hypot(me.vx, me.vz) * MPH);
