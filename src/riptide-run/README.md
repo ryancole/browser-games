@@ -38,36 +38,48 @@ There are five, each three laps of its own loop (about 0.7 miles a lap). Every c
 ## How to play
 
 - Solo, you race three bots: Marina, Kai and Reef, from easiest to hardest. Your place is shown on the race screen, and the results screen lists the finishing order, filling in live as other riders cross the line. Riders pass through each other, but not through each other's wakes.
-- The throttle is always open. Steer with **← →**. Lean forward (**↑**) for a little more top speed; lean back (**↓**) to ease off, turn tighter and let the tail slide.
+- The throttle is open unless you hold **Shift**, which eases right off (for surface stunts). Steer with **← →**. Lean forward (**↑**) for a little more top speed; lean back (**↓**) to ease off, turn tighter and let the tail slide.
 - **Gates:** pairs of buoys across the course, one every hundred metres or so. The next one's buoys glow yellow for you. Ride between them and your power goes up a pip; there are five, each worth 5% more top speed. Miss a gate and you lose two pips. Each gate is worth 50 points, or 100 at full power.
 - **Booms:** lines of floats down both sides keep you on the course. Ride into one and you're turned along it and slowed a little. You can't jump over them.
 - **Ramps:** floating ramps out on the course. Ride up one lined up with it and it launches you. Waves and wakes launch you too.
-- **Hop:** hold **Space** to crouch and charge, then let go to pop off the water. A hop also lets you start a trick straight away (see below).
+- **Hop:** hold **Space** to crouch and charge, then let go to pop off the water.
 - Anything solid (islands, boats, quays, rocks, pilings, ice) throws you off if you hit it fast; slower, you bounce off. Buoys just knock you aside.
 - When you wipe out you're thrown off and land in the water beside your craft. A couple of seconds later you're back on, in the middle of the course where you came off, a little slower and a pip of power down.
 - Go the wrong way round for a moment and **WRONG WAY** flashes up.
 
 ## Tricks
 
-In the air:
+Stunts are gestures on the arrow keys: what counts is the order you press them in. Most of them slow you down a little, so in a race they're a trade between points and time.
 
-| Hold | Trick | Points |
-| ---- | ----- | ------ |
-| ← or → | Spin: 360, 720, 1080... | 400, 1,100, 2,200, 3,600 |
-| ↑ | Frontflip, Double Frontflip... | 800, 2,000, 3,600 |
-| ↓ | Backflip, Double Backflip... | 800, 2,000, 3,600 |
-| Shift + ← or → | Barrel Roll, Double Barrel Roll... | 700, 1,700, 3,100 |
-| Shift | No-Hander (arms out wide) | 200, plus 400 a second held |
-| Shift + ↑ | Superman (legs out behind) | 350, plus 400 a second held |
-| Shift + ↓ | Heel Clicker (feet up over the bars) | 300, plus 400 a second held |
+**In the air.** Make the gesture as you go off the lip of a ramp or the top of a wave (you can start it in the last moment before you leave the water), or once you're up. The stunt keeps turning while you hold the last key, so how long you hold it decides how many turns you do, and letting go stops it.
 
-A pose counts once you've held it for a quarter of a second; holding it longer earns more, up to a second and a half. A key you were already holding when you left the water doesn't count until you let go and press it again, so riding off a wave holding a turn doesn't spin you. After a hop it counts straight away.
+| Gesture | Stunt | Points |
+| ------- | ----- | ------ |
+| ↑, then hold ↓ | Flip. Hold longer for a Double or Triple Flip. | 1,100 · 2,300 · 3,200 |
+| Tap ← or →, then hold the other way | Barrel Roll toward the side you hold. Hold longer for a Double. | 1,300 · 2,800 |
+| ↑ together with ← or →, then hold ↓ | Helicopter: a sideways spinning flip. | 1,600 · 3,400 |
+| ↓, then hold ↑ | Dive: the nose drops and you go in nose first, plunging right under the water for a moment before the hull bobs back up. | 1,000 |
 
-Combine kinds for a multiplier: ×1.5 for two of spin, flip, roll and pose, ×2 for three and ×2.5 for all four. Every trick also earns 80 points a second of air. A long jump with no tricks is a **Big Air** (250).
+You can chain stunts in one jump: let go of one and make the next gesture. Bigger air scores more (up to ×1.6 for a long jump), and mixing different stunts in one jump adds ×1.25 for each kind after the first. A long jump with no stunt is a **Big Air** (250).
 
-To land, be the right way up and pointing roughly the way you're going: not upside down, not on your side, not partway through a flip or roll, not facing sideways, and not still holding a pose. Otherwise it's a wipeout and the trick is lost. Landing a little off line just costs you some speed.
+Let go at the right moment. To land you have to be the right way up and pointing roughly the way you're going: land upside down, on your side, partway through a flip or roll, nose up or facing sideways and you're thrown off, and the stunt is lost. (A dive is the one stunt that's meant to land nose first.) There's only a gentle nudge back toward level once you let go, so it won't finish a flip or roll for you.
 
-The trick builds up in a list under your craft as you complete each part, with what it's worth if you land it now. Land it and the list turns green with your points; wipe out and it turns red and is struck out. An announcer calls out each part in the air and reacts to your landings and wipeouts, using the browser's built-in text-to-speech. Turn it off with the **Voice** button or `V`.
+Each course has one big, steep ramp, which gives enough air for a Double Flip; a Triple needs top speed and a big ramp or a big wave.
+
+**On the water.** Hold **Shift** to ease right off the throttle, then:
+
+| Gesture (holding Shift) | Stunt | Points |
+| ----------------------- | ----- | ------ |
+| ↓, then hold ↑ | Handstand on the handlebars | 300 after a second, then 200 a second more, up to 1,500 |
+| A clockwise sweep round the arrow keys (↑ → ↓, or any three in a row that way) | Riding Backwards: turned round on the seat, arms out | 400, rising to 750 |
+| A counterclockwise sweep (↑ ← ↓…), then hold ↑ | Ride Standing | 400, rising to 700 |
+| A counterclockwise sweep, then hold ↓ | Somersault: up off the seat, over backwards and back onto your feet | 550 |
+
+A surface stunt lasts while you keep holding Shift (and ↑, for a handstand or riding standing), and scores when you let go. You can't steer while you're doing one, and you coast because the throttle is off.
+
+The stunt builds up in a list under your craft as you complete each part, with what it's worth if you land it now. Land it and the list turns green with your points; wipe out and it turns red and is struck out. An announcer calls out each stunt as you complete it and reacts to your landings and wipeouts, using the browser's built-in text-to-speech. Turn it off with the **Voice** button or `V`.
+
+Bots throw air stunts too, sized to the air they've got: the better ones go for doubles and triples.
 
 ## Race screen
 
@@ -107,11 +119,12 @@ Up to 8 riders can race in a lobby, with the host's choice of 0 to 3 bots fillin
 
 | Action | Keyboard | Touch |
 | ------ | -------- | ----- |
-| Steer / spin in the air | `←` `→` or `A` `D` | ◀ ▶ |
-| Lean forward / front flip in the air | `↑` or `W` | FWD |
-| Lean back / backflip in the air | `↓` or `S` | BACK |
+| Steer | `←` `→` or `A` `D` | ◀ ▶ |
+| Lean forward | `↑` or `W` | FWD |
+| Lean back | `↓` or `S` | BACK |
+| Stunts in the air | Gestures on the arrow keys (see [Tricks](#tricks)) | The same on ◀ ▶ FWD BACK |
 | Hold & let go to hop | `Space` or `K` | HOP |
-| Stunts in the air (with ← → for a barrel roll, ↑ ↓ for a pose) | `Shift`, `J` or `X` | STUNT |
+| Ease off the throttle, for surface stunts | `Shift`, `J` or `X` | STUNT |
 | Start / race again | `Enter` | Start button |
 | Restart (host only in a lobby) | `R` | Restart button |
 | Toggle sound · music · announcer | `M` · `N` · `V` | Sound, Music and Voice buttons |

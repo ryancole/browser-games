@@ -1710,7 +1710,7 @@ const LEVELS = {
     waves: [[0.22, 38, 20], [0.16, 23, 75], [0.1, 15, -30]], chop: 0.7, crestFoam: 0,
     sea: { deep: 0x0a6a86, shallow: 0x3ee6d6, foam: 0xffffff }, skyRefl: [0x3a8ee0, 0xd8f2ff],
     sky: 0xbfe6fa, fog: [0xbfe6fa, 140, 1500], hemi: [0xf0f8ff, 0x3a8a9a, 1.5], sun: [0xfff6e0, 2.2], sunDir: [0.35, 0.75, -0.55], riderLight: 0,
-    ramps: [[0.16, -8], [0.38, 10], [0.6, 0], [0.84, -11]], gateGap: 105,
+    ramps: [[0.16, -8], [0.38, 10], [0.6, 0, 26], [0.84, -11]], gateGap: 105,
     music: { artist: "The Beach Boys", title: "Kokomo", video: "xmr8bEuyQjA" },
     furniture: { buoy: 0xff6a2a, flag: 0xffd23a, boom: [0xffd23a, 0xff6a2a], rope: 0xf2e8c8, ramp: [0xf4f4f4, 0x2a8ad8, 0xff6a2a], banner: "#ff6a2a" },
   },
@@ -1721,7 +1721,7 @@ const LEVELS = {
     waves: [[0.3, 30, 0], [0.26, 19, 60], [0.18, 12, -45], [0.1, 8, 100]], chop: 1.4, crestFoam: 0.25,
     sea: { deep: 0x123a52, shallow: 0x3a8a8a, foam: 0xfff2e4 }, skyRefl: [0x5a5a9a, 0xffb070],
     sky: 0xffa860, fog: [0xd8906a, 120, 1300], hemi: [0xffd8b0, 0x3a3a5a, 1.3], sun: [0xffb070, 2.4], sunDir: [-0.8, 0.12, 0.6], riderLight: 0,
-    ramps: [[0.07, 6], [0.25, -9], [0.47, 10], [0.66, -4], [0.9, 8]], gateGap: 110,
+    ramps: [[0.07, 6], [0.25, -9], [0.47, 10, 26], [0.66, -4], [0.9, 8]], gateGap: 110,
     music: { artist: "Third Eye Blind", title: "Semi-Charmed Life", video: "beINamVRGy4" },
     furniture: { buoy: 0xffc020, flag: 0x2a6ac8, boom: [0xffffff, 0x2a6ac8], rope: 0xd8d8d8, ramp: [0x8a8a8a, 0xffc020, 0x1a1a1a], banner: "#2a6ac8" },
   },
@@ -1732,7 +1732,7 @@ const LEVELS = {
     waves: [[1.5, 95, 10], [0.85, 58, 40], [0.3, 24, -60], [0.15, 13, 120]], chop: 1, crestFoam: 0.35,
     sea: { deep: 0x063a66, shallow: 0x1f8aa8, foam: 0xffffff }, skyRefl: [0x3a7ad0, 0xe0f0ff],
     sky: 0xdcefff, fog: [0xd2e8f8, 160, 1700], hemi: [0xeef6ff, 0x2a5a7a, 1.5], sun: [0xffffff, 2.3], sunDir: [-0.3, 0.8, 0.5], riderLight: 0,
-    ramps: [[0.34, 0], [0.62, -9], [0.9, 10]], gateGap: 120,
+    ramps: [[0.34, 0, 26], [0.62, -9], [0.9, 10]], gateGap: 120,
     music: { artist: "Red Hot Chili Peppers", title: "Can't Stop", video: "8DyziWtkfBw" },
     furniture: { buoy: 0xff3a5a, flag: 0xffffff, boom: [0xffffff, 0xff3a5a], rope: 0xffffff, ramp: [0xffffff, 0xff3a5a, 0x1a1a1a], banner: "#ff3a5a" },
   },
@@ -1743,7 +1743,7 @@ const LEVELS = {
     waves: [[0.95, 62, 200], [0.6, 34, 240], [0.35, 19, 170], [0.2, 11, 220]], chop: 1.8, crestFoam: 0.9,
     sea: { deep: 0x05131c, shallow: 0x18404a, foam: 0xc8d8e0 }, skyRefl: [0x0a0e18, 0x283040],
     sky: 0x10161f, fog: [0x10161f, 40, 520], hemi: [0x6a7a9a, 0x101820, 0.7], sun: [0x9ab0d8, 0.6], sunDir: [0.4, 0.5, 0.6], riderLight: 10,
-    rain: 1, spray: 0xc0d0dc, ramps: [[0.2, 8], [0.44, -10], [0.58, 6], [0.82, -6]], gateGap: 110,
+    rain: 1, spray: 0xc0d0dc, ramps: [[0.2, 8], [0.44, -10, 26], [0.58, 6], [0.82, -6]], gateGap: 110,
     music: { artist: "The Doors", title: "Riders On The Storm", video: "W1hn1pF-ilQ" },
     furniture: { buoy: 0xffffff, flag: 0xff3a2a, boom: [0xffe040, 0xffffff], rope: 0xd8d8d8, ramp: [0xd8d8d8, 0xffe040, 0x1a1a1a], banner: "#c8202a", glow: true },
   },
@@ -1754,7 +1754,7 @@ const LEVELS = {
     waves: [[0.25, 42, 0], [0.16, 22, 70], [0.08, 13, -40]], chop: 0.6, crestFoam: 0,
     sea: { deep: 0x0d3040, shallow: 0x2a6a6a, foam: 0xf0f8ff }, skyRefl: [0x8a9ab0, 0xe0e8ee],
     sky: 0xd8e2ea, fog: [0xc8d4dc, 90, 900], hemi: [0xeef4fa, 0x4a5a64, 1.4], sun: [0xfff8f0, 1.4], sunDir: [0.2, 0.45, 0.8], riderLight: 0,
-    snow: 0.6, ramps: [[0.12, -6], [0.36, 7], [0.6, -8], [0.88, 5]], gateGap: 105,
+    snow: 0.6, ramps: [[0.12, -6], [0.36, 7], [0.6, -8, 26], [0.88, 5]], gateGap: 105,
     music: { artist: "Of Monsters and Men", title: "Little Talks", video: "ghb6eDopW8I" },
     furniture: { buoy: 0xff6a2a, flag: 0x2a3a8a, boom: [0xff6a2a, 0x2a3a8a], rope: 0x3a3a3a, ramp: [0xe8eef4, 0x2a3a8a, 0xff6a2a], banner: "#2a3a8a" },
   },
@@ -1976,35 +1976,51 @@ function buildCraftModel(look, g) {
     part(new THREE.BoxGeometry(0.1, 0.07, 0.22), 0x222222, sh, 0, -0.43, 0.05);
     thighs.push(t); shins.push(sh);
   }
-  return { root, body, rider, torso, head, arms, thighs, shins, pose: { lean: 0.35, tx: 0.25, ty: 0.22, sx: 0.9, armOut: 0 } };
+  return { root, body, rider, torso, head, arms, thighs, shins, pose: {} };
 }
 
-// Poses: { lean (torso forward), tx/ty (thighs), sx (shins), armOut (0 on the bars, 1 out wide) }.
+// Poses: lean (torso forward), tx/ty (thighs), sx (shins), armOut (0 on the bars,
+// 1 out wide), armUp (1 straight on past the head, for a handstand), and where
+// the hips sit on the craft: hy/hz (height and how far forward), rx (tipped
+// over forward, π is upside down) and ry (turned round, π is facing backwards).
+const SEATED = { lean: 0.35, tx: 0.25, ty: 0.22, sx: 0.9, armOut: 0, armUp: 0, hy: HIPS.y, hz: HIPS.z, rx: 0, ry: 0 };
+const STANDING = { ...SEATED, lean: 0.4, tx: Math.PI / 2 - 0.1, ty: 0.12, sx: -Math.PI / 2 + 0.16, hy: 1.32, hz: -0.3 };
 const POSES = {
-  ride: { lean: 0.35, tx: 0.25, ty: 0.22, sx: 0.9, armOut: 0 },
-  superman: { lean: 1.15, tx: Math.PI - 0.25, ty: 0.06, sx: -Math.PI / 2 + 0.15, armOut: 0 },
-  heel: { lean: -0.35, tx: -1.05, ty: 0.04, sx: -Math.PI / 2 + 0.3, armOut: 0 },
-  nohands: { lean: 0.1, tx: 0.25, ty: 0.22, sx: 0.9, armOut: 1 },
-  crash: { lean: -0.4, tx: -0.8, ty: 0.6, sx: 0.2, armOut: 1 },
+  ride: SEATED,
+  superman: { ...SEATED, lean: 1.15, tx: Math.PI - 0.25, ty: 0.06, sx: -Math.PI / 2 + 0.15 },
+  heel: { ...SEATED, lean: -0.35, tx: -1.05, ty: 0.04, sx: -Math.PI / 2 + 0.3 },
+  nohands: { ...SEATED, lean: 0.1, armOut: 1 },
+  crash: { ...SEATED, lean: -0.4, tx: -0.8, ty: 0.6, sx: 0.2, armOut: 1 },
+  hand: { ...SEATED, lean: 0, tx: Math.PI / 2, ty: 0.05, sx: -Math.PI / 2, armUp: 1, hy: 2.05, hz: 0.27, rx: Math.PI },
+  back: { ...SEATED, lean: 0.15, armOut: 1, ry: Math.PI },
+  stand: STANDING,
+  sault: STANDING,
+  tuck: { ...SEATED, lean: 0.95, tx: 0.55, ty: 0.15, sx: 1.3 },
 };
-const POSE_IDS = ["ride", "superman", "heel", "nohands", "crash"];
-// Point the arms at the grips (or out wide) for the torso's current lean.
+const POSE_IDS = ["ride", "superman", "heel", "nohands", "crash", "hand", "back", "stand", "sault", "tuck"];
+// Set the limbs toward a pose, pointing the arms at the grips (or out wide, or
+// straight on past the head) for where the hips and torso are.
 const vArm = new THREE.Vector3();
 function poseModel(m, target, dt, k = 12) {
   const p = m.pose, e = 1 - Math.exp(-k * dt);
-  for (const key in target) p[key] += (target[key] - p[key]) * e;
+  for (const key in target) p[key] = p[key] == null ? target[key] : p[key] + (target[key] - p[key]) * e;
   m.torso.rotation.x = p.lean;
   m.thighs.forEach((t, i) => t.rotation.set(p.tx, (i ? -1 : 1) * p.ty, 0, "YXZ"));
   m.shins.forEach((s) => (s.rotation.x = p.sx));
+  if (m.rider.parent === m.body) {
+    m.rider.position.set(0, p.hy, p.hz);
+    m.rider.rotation.set(p.rx, p.ry, m.rider.rotation.z, "YXZ");
+  }
   const c = Math.cos(p.lean), s = Math.sin(p.lean);
   m.arms.forEach((a, i) => {
     const side = i ? -1 : 1;
     // Shoulder in the rider's frame, then the grip relative to it, turned back into the torso's frame.
     const sy = SHOULDER[1] * c - SHOULDER[2] * s, sz = SHOULDER[1] * s + SHOULDER[2] * c;
-    vArm.set(side * (GRIP_X - SHOULDER[0]), GRIP_Y - HIPS.y - sy, GRIP_Z - HIPS.z - sz);
+    vArm.set(side * (GRIP_X - SHOULDER[0]), GRIP_Y - p.hy - sy, GRIP_Z - p.hz - sz);
     const ty = vArm.y * c + vArm.z * s, tz = -vArm.y * s + vArm.z * c;
     const bx = Math.atan2(-ty, Math.hypot(tz, vArm.x)), by = Math.atan2(vArm.x, tz);
-    a.rotation.set(lerp(bx, -0.6, p.armOut), lerp(by, side * 1.45, p.armOut), 0, "YXZ");
+    const ox = lerp(bx, -0.6, p.armOut), oy = lerp(by, side * 1.45, p.armOut);
+    a.rotation.set(lerp(ox, -Math.PI / 2, p.armUp), lerp(oy, side * 0.12, p.armUp), 0, "YXZ");
   });
 }
 
@@ -2495,7 +2511,7 @@ function resetRider(r) {
     heading: Math.atan2(p.tx, p.tz), pitch: 0, roll: 0, pitchV: 0, rollV: 0,
     grounded: true, onRamp: null, airTime: 0, sub: [0, 0, 0, 0], bowSub: 0,
     ti: n.i, s: n.s, u: n.u, prog: -back, gateK: 0, power: 0, gateScore: 0, gatesHit: 0, lapShown: 1,
-    charge: 0, jumpPrev: false, hopped: false, lock: null, air: null, poseId: "ride",
+    charge: 0, jumpPrev: false, air: null, surf: null, ges: null, subT: 0, poseId: "ride",
     crashT: 0, crash: null, trickScore: 0, finished: false, finishTime: 0, inp: NO_INPUT, net: null, netRaw: null,
     wrongT: 0, lean: 0, wake: 0,
   });
@@ -2592,7 +2608,6 @@ const PITCH_K = 1.6, ROLL_K = 9;
 const VMAX = 22.5;        // top speed in m/s (about 50 mph), and 5% more for each pip of power
 const ACCEL = 11;
 const TURN = 1.75;        // rad/s at full lock
-const SPIN_RATE = 6.2, FLIP_RATE = 5.6, ROLL_RATE = 6.4;
 const CRASH_T = 2.2;
 const LAND_PITCH = [-0.75, 0.9], LAND_ROLL = 0.8, LAND_YAW = 1.0;
 
@@ -2612,6 +2627,7 @@ function stepRider(r, h, inp) {
   }
   const ctl = canControl(r);
   if (!ctl) inp = NO_INPUT;
+  trackKeys(r, inp, h);
   const sh = Math.sin(r.heading), ch = Math.cos(r.heading);
   // Where each hull point is, and how deep.
   let support = false;
@@ -2658,6 +2674,8 @@ function stepRider(r, h, inp) {
         const speed = Math.hypot(r.vx, r.vz);
         let f = BUOY_K * Math.min(d, 0.9) * (1 + speed * speed / 900) - BUOY_C * (vyp - rise);
         f = Math.max(f, -3);
+        // Straight after a dive the hull keeps going under before it bobs back up.
+        if (r.subT > 0.3) f *= 0.1;
         fy += f; tp += f * P.a; tr -= f * P.b;
       }
     }
@@ -2681,8 +2699,17 @@ function stepRider(r, h, inp) {
       const leanT = inp.steer * 0.42 * Math.min(1, speed / 10) * (inp.down ? 1.3 : 1);
       r.rollV += (tr * ROLL_K + 110 * (leanT - r.roll) - 9 * r.rollV) * h;
       r.pitch += r.pitchV * h; r.roll += r.rollV * h;
-      r.pitch = clamp(r.pitch, -0.6, 0.8); r.roll = clamp(r.roll, -0.9, 0.9);
-      waterStep(r, h, inp, wH);
+      if (r.subT <= 0) r.pitch = clamp(r.pitch, -0.6, 0.8);
+      r.roll = clamp(r.roll, -0.9, 0.9);
+      if (r.subT > 0) {
+        r.subT -= h;
+        r.y = Math.max(r.y, waterH(r.x, r.z) - 2.2);
+        if (r.subT <= 0) splash(r.x, r.y + 0.5, r.z, 50, 4, r.vx, r.vz);
+      }
+      surfaceStep(r, h, inp);
+      r.poseId = r.surf ? r.surf.kind : "ride";
+      // A surface stunt takes your hands (and feet) off the controls.
+      waterStep(r, h, r.surf ? { ...inp, steer: 0, up: false, down: false } : inp, wH);
     }
   }
   if (r.onRamp) rampStep(r, h);
@@ -2703,7 +2730,8 @@ function waterStep(r, h, inp, wH) {
   const speed = Math.hypot(r.vx, r.vz);
   const intake = r.sub[1] > -0.1;
   // No throttle on the grid, and you coast to a stop after the finish.
-  const throttle = state === "countdown" || (r.finished && !attract) ? 0 : inp.down ? 0.35 : 1;
+  // Holding Shift eases right off, for surface stunts.
+  const throttle = state === "countdown" || (r.finished && !attract) || inp.stunt ? 0 : inp.down ? 0.35 : 1;
   const vmax = vmaxOf(r) * (inp.up ? 1.03 : 1);
   if (intake && throttle) vf += ACCEL * (throttle - (vf / vmax) ** 2 * Math.sign(vf)) * h * (vf > vmax ? 3 : 1);
   vf -= (0.03 * vf + 0.0015 * vf * Math.abs(vf)) * h;
@@ -2736,27 +2764,106 @@ function rampStep(r, h) {
   r.vy = vf * R.tan;
 }
 
-// --- Jumping and tricks -------------------------------------------------------------
-// In the air: ← → spin, ↑ ↓ flip forward and back, Shift with ← → is a barrel
-// roll, and Shift alone, or with ↑ or ↓, holds a stunt pose. A key you were
-// already holding when you left the water doesn't count until you let go and
-// press it again (unless you hopped), so riding off a wave holding a turn
-// doesn't spin you.
-const POSE_NAMES = { nohands: "No-Hander", superman: "Superman", heel: "Heel Clicker" };
-const POSE_PTS = { nohands: 200, superman: 350, heel: 300 };
-const SPIN_PTS = [0, 400, 1100, 2200, 3600, 5400];
-const FLIP_PTS = [0, 800, 2000, 3600, 5600];
-const ROLL_PTS = [0, 700, 1700, 3100, 4800];
+// --- Stunts ---------------------------------------------------------------------------
+// Stunts are gestures on the arrow keys, read from the order you press them in.
+//
+// In the air (make the gesture as you leave a ramp or a wave, or once you're up):
+//   ↑ then hold ↓          Flip. Keep holding for a Double or Triple; let go to stop turning.
+//   tap ← or →, hold the other way   Barrel Roll toward the side you hold.
+//   ↓ then hold ↑          Dive: nose down, and you plunge under the water and pop back up.
+//   ↑ with ← or →, then hold ↓   Helicopter: a sideways spinning flip.
+// Let go at the right moment: land upside down, on your side, nose up or
+// facing sideways and you're thrown off.
+//
+// On the water, hold Shift to ease off the throttle, then:
+//   ↓ then hold ↑          Handstand (points build the longer you hold it)
+//   a clockwise sweep (↑ → ↓ …)            Riding Backwards
+//   a counterclockwise sweep (↑ ← ↓ …), then hold ↑   Ride Standing
+//   a counterclockwise sweep, then hold ↓   Somersault off the seat
+const FLIP_RATE = 7.4, ROLL_RATE = 7.6, HELI_RATE = 7.2;
+const FLIP_PTS = [0, 1100, 2300, 3200, 4200], ROLL_PTS = [0, 1300, 2800, 4300], HELI_PTS = [0, 1600, 3400, 5000], DIVE_PTS = 1000;
 const COUNT_WORD = ["", "", "Double ", "Triple ", "Quad "];
+const STUNT_NAME = { flip: "Flip", roll: "Barrel Roll", heli: "Helicopter", dive: "Dive" };
+const SURF_NAME = { hand: "Handstand", back: "Riding Backwards", stand: "Ride Standing", sault: "Somersault" };
+const SAULT_T = 0.95; // seconds a somersault takes
+const GES_WIN = 0.7;  // seconds a gesture's keys have to come within
+const OPP = { L: "R", R: "L", U: "D", D: "U" };
+const CW = "URDL";    // clockwise round the arrow keys
+
+// Every rider's recent arrow-key presses, for reading gestures.
+function trackKeys(r, inp, h) {
+  const g = r.ges ??= { t: 0, hist: [], held: { U: false, D: false, L: false, R: false }, rel: { U: -9, D: -9, L: -9, R: -9 }, used: -1 };
+  g.t += h;
+  const now = { U: !!inp.up, D: !!inp.down, L: inp.steer < -0.5, R: inp.steer > 0.5 };
+  for (const k of "UDLR") {
+    if (now[k] && !g.held[k]) g.hist.push({ k, t: g.t });
+    if (!now[k] && g.held[k]) g.rel[k] = g.t;
+    g.held[k] = now[k];
+  }
+  while (g.hist.length && g.t - g.hist[0].t > 1.5) g.hist.shift();
+}
+// Presses since the last gesture was used, within `win` seconds.
+const fresh = (g, win) => g.hist.filter((e) => e.t > g.used && g.t - e.t <= win);
+// Was `k` pressed, held or just let go of shortly before time `t`?
+function before(g, k, t) {
+  if (g.hist.some((e) => e.k === k && e.t < t && e.t > g.used && t - e.t <= GES_WIN)) return true;
+  return (g.rel[k] <= t && t - g.rel[k] <= 0.45) || (g.held[k] && g.hist.every((e) => e.k !== k || e.t <= t));
+}
+function airGesture(g) {
+  const ev = fresh(g, GES_WIN);
+  const b = ev.at(-1);
+  if (!b || !g.held[b.k]) return null;
+  if (b.k === "D") {
+    // A diagonal first (↑ together with a side) makes it a helicopter.
+    const ups = ev.filter((e) => e.k === "U" && e.t < b.t);
+    for (const u of ups) {
+      const side = ev.find((e) => (e.k === "L" || e.k === "R") && Math.abs(e.t - u.t) < 0.25 && e.t < b.t);
+      if (side) return { kind: "heli", dir: side.k === "R" ? 1 : -1, at: b.t };
+    }
+    if (before(g, "U", b.t)) return { kind: "flip", dir: 1, at: b.t };
+  }
+  if (b.k === "U" && before(g, "D", b.t)) return { kind: "dive", dir: 0, at: b.t };
+  if ((b.k === "L" || b.k === "R") && before(g, OPP[b.k], b.t)) return { kind: "roll", dir: b.k === "R" ? 1 : -1, at: b.t };
+  return null;
+}
+function surfaceGesture(g) {
+  const ev = fresh(g, 1.4);
+  const b = ev.at(-1);
+  if (!b) return null;
+  // The longest run of presses going round the keys one way, ending with the last press.
+  const run = (dir) => {
+    let n = 1;
+    for (let i = ev.length - 1; i > 0; i--) {
+      const a = CW.indexOf(ev[i - 1].k), c = CW.indexOf(ev[i].k);
+      if ((a + dir + 4) % 4 === c) n++; else break;
+    }
+    return n;
+  };
+  if (run(1) >= 3) return { kind: "back", at: b.t };
+  // Counterclockwise, then ↑ (stand) or ↓ (somersault): the last key may close the sweep or come after it.
+  const ccw = run(-1), prevCcw = ev.length > 1 ? (() => { const e = ev.slice(0, -1); let n = 1; for (let i = e.length - 1; i > 0; i--) { if ((CW.indexOf(e[i - 1].k) + 3) % 4 === CW.indexOf(e[i].k)) n++; else break; } return n; })() : 0;
+  // The last key has to be held a moment, so a sweep passing through ↓ or ↑ doesn't trigger early.
+  if (g.t - b.t < 0.2) return null;
+  if ((ccw >= 3 || prevCcw >= 3) && g.held[b.k]) {
+    if (b.k === "U") return { kind: "stand", at: b.t };
+    if (b.k === "D") return { kind: "sault", at: b.t };
+  }
+  if (b.k === "U" && g.held.U && before(g, "D", b.t)) return { kind: "hand", at: b.t };
+  return null;
+}
 
 function leaveWater(r, vy) {
+  if (r.surf) endSurface(r, true);
   r.grounded = false;
   r.vy = vy;
   r.airTime = 0;
-  r.air = { spin: 0, flip: 0, roll: 0, poses: {}, pose: null, called: { spin: 0, flip: 0, roll: 0, poses: {} }, parts: [], hop: r.hopped, y0: r.y };
-  const i = r.inp;
-  r.lock = r.hopped ? { steer: false, up: false, down: false } : { steer: i.steer !== 0, up: i.up, down: i.down };
-  r.hopped = false;
+  r.air = { cur: null, done: [], called: {}, dived: false };
+}
+// Is the key that keeps a stunt going still held?
+function stuntHeld(r, inp, cur) {
+  if (inp.hold != null) return inp.hold;
+  const H = r.ges.held;
+  return cur.kind === "roll" ? H[cur.dir > 0 ? "R" : "L"] : cur.kind === "dive" ? H.U : H.D;
 }
 function airStep(r, h, inp) {
   r.airTime += h;
@@ -2764,78 +2871,97 @@ function airStep(r, h, inp) {
   const drag = Math.exp(-0.03 * h);
   r.vx *= drag; r.vz *= drag;
   const A = r.air;
-  // Let go of a key you were holding at takeoff and it starts counting.
-  const L = r.lock;
-  if (L.steer && inp.steer === 0) L.steer = false;
-  if (L.up && !inp.up) L.up = false;
-  if (L.down && !inp.down) L.down = false;
-  const steer = L.steer || inp.stunt ? 0 : inp.steer;
-  const up = !L.up && inp.up && !inp.stunt, down = !L.down && inp.down && !inp.stunt;
-  // Spin.
-  const dYaw = -steer * SPIN_RATE * h;
-  r.heading += dYaw; A.spin += dYaw;
-  // Flip, or settle the nose toward the line you're flying along.
-  if (up || down) r.pitchV = (down ? 1 : -1) * FLIP_RATE;
-  else {
+  // Start a stunt.
+  if (!A.cur) {
+    const k = inp.trick || (!r.bot && airGesture(r.ges));
+    if (k) {
+      A.cur = { kind: k.kind, dir: k.dir, amt: 0 };
+      if (k.at != null) r.ges.used = k.at;
+    }
+  }
+  const cur = A.cur;
+  let flipping = false, rolling = false;
+  if (cur) {
+    if (stuntHeld(r, inp, cur)) {
+      if (cur.kind === "flip") { r.pitchV = FLIP_RATE; flipping = true; }
+      else if (cur.kind === "roll") { r.rollV = cur.dir * ROLL_RATE; rolling = true; }
+      else if (cur.kind === "heli") {
+        const d = -cur.dir * HELI_RATE * h;
+        r.heading += d; cur.amt += d;
+        // Tipped over sideways as it spins.
+        r.rollV += ((cur.dir * 0.55 - wrapAngle(r.roll)) * 20 - r.rollV * 6) * h;
+        rolling = true;
+      } else {
+        // Dive: nose down hard.
+        r.pitchV += ((-1.15 - r.pitch) * 30 - r.pitchV * 8) * h;
+        flipping = true;
+        if (r.pitch < -0.8) A.dived = true;
+      }
+    } else {
+      // Let go: the stunt is done, and turning stops.
+      A.done.push(cur);
+      A.cur = null;
+      if (cur.kind === "flip") r.pitchV *= 0.15;
+      if (cur.kind === "roll") r.rollV *= 0.15;
+    }
+  }
+  // Otherwise the nose drifts gently toward the line you're flying along and the
+  // hull back toward level. Only a nudge: it won't finish a flip or roll for you.
+  if (!flipping) {
     const vh = Math.hypot(r.vx, r.vz);
     const want = clamp(Math.atan2(r.vy, Math.max(vh, 1)) * 0.5, -0.45, 0.35);
-    r.pitchV += (wrapAngle(want - r.pitch) * 9 - r.pitchV * 5) * h;
+    const err = wrapAngle(want - r.pitch);
+    r.pitchV += ((Math.abs(err) < 0.7 ? err * 7 : 0) - r.pitchV * 4) * h;
   }
-  r.pitch += r.pitchV * h; A.flip += r.pitchV * h;
-  // Barrel roll, or settle level.
-  if (inp.stunt && inp.steer) r.rollV = inp.steer * ROLL_RATE;
-  else r.rollV += (-wrapAngle(r.roll) * 9 - r.rollV * 5) * h;
-  r.roll += r.rollV * h; A.roll += r.rollV * h;
-  // Stunt poses.
-  const pose = inp.stunt && !inp.steer ? (inp.up ? "superman" : inp.down ? "heel" : "nohands") : null;
-  r.poseId = pose || "ride";
-  if (pose) A.poses[pose] = (A.poses[pose] || 0) + h;
-  if (r.isPlayer || r.bot) callTricksInAir(r);
+  if (!rolling) {
+    const err = -wrapAngle(r.roll);
+    r.rollV += ((Math.abs(err) < 0.7 ? err * 7 : 0) - r.rollV * 4) * h;
+  }
+  if (cur && cur.kind === "flip") cur.amt += r.pitchV * h;
+  if (cur && cur.kind === "roll") cur.amt += r.rollV * h;
+  r.pitch += r.pitchV * h;
+  r.roll += r.rollV * h;
+  r.poseId = cur?.kind === "dive" ? "tuck" : "ride";
+  callTricksInAir(r);
 }
-// Call out each part of the trick the moment it's done.
+// Each stunt in a jump, by its turns so far: [{ kind, n, name }].
+function stuntList(A, final) {
+  const out = [];
+  for (const s of A.cur ? [...A.done, A.cur] : A.done) {
+    if (s.kind === "dive") { if (A.dived) out.push({ kind: "dive", n: 1, name: "Dive" }); continue; }
+    const turns = Math.abs(s.amt) / (Math.PI * 2);
+    const n = final ? Math.round(turns) : Math.floor(turns + 0.08);
+    if (n > 0) out.push({ kind: s.kind, n, name: `${COUNT_WORD[Math.min(n, 4)]}${STUNT_NAME[s.kind]}` });
+  }
+  return out;
+}
+// Call out each stunt the moment it's done (and again as it goes double, triple...).
 function callTricksInAir(r) {
-  const A = r.air, C = A.called;
-  const nSpin = Math.floor((Math.abs(A.spin) + 0.5) / (Math.PI * 2));
-  const nFlip = Math.floor((Math.abs(A.flip) + 0.6) / (Math.PI * 2));
-  const nRoll = Math.floor((Math.abs(A.roll) + 0.6) / (Math.PI * 2));
-  const add = (kind, text) => {
-    if (r.isPlayer) { airTrickAdd(kind, text); announceInAir(text); sfx.trick(); }
-  };
-  if (nSpin > C.spin) { C.spin = nSpin; add("spin", String(nSpin * 360)); }
-  if (nFlip > C.flip) { C.flip = nFlip; add("flip", flipName(nFlip, A.flip)); }
-  if (nRoll > C.roll) { C.roll = nRoll; add("roll", `${COUNT_WORD[Math.min(nRoll, 4)]}Barrel Roll`); }
-  for (const p in A.poses) if (A.poses[p] >= 0.25 && !C.poses[p]) { C.poses[p] = true; add(p, POSE_NAMES[p]); }
+  if (!r.isPlayer) return;
+  const A = r.air, list = stuntList(A, false);
+  list.forEach((s, i) => {
+    if (A.called[i] === s.n) return;
+    A.called[i] = s.n;
+    airTrickAdd(`air${i}`, s.name);
+    announceInAir(s.name);
+    sfx.trick();
+  });
 }
-const flipName = (n, dir) => `${COUNT_WORD[Math.min(n, 4)]}${dir > 0 ? "Backflip" : "Frontflip"}`;
-// What a trick in the air is worth, by its parts, if it's landed now.
+// What a jump's stunts are worth if it's landed now: bigger air scores more, and mixing stunts more again.
 function trickParts(r, final, A = r.air) {
-  const parts = [];
-  let pts = 0, kinds = 0;
-  const round = (v) => final ? Math.round(Math.abs(v) / (Math.PI * 2)) : Math.floor((Math.abs(v) + 0.5) / (Math.PI * 2));
-  const nSpin = round(A.spin), nFlip = round(A.flip), nRoll = round(A.roll);
-  if (nSpin) { parts.push(String(nSpin * 360)); pts += SPIN_PTS[Math.min(nSpin, 5)]; kinds++; }
-  if (nFlip) { parts.push(flipName(nFlip, A.flip)); pts += FLIP_PTS[Math.min(nFlip, 4)]; kinds++; }
-  if (nRoll) { parts.push(`${COUNT_WORD[Math.min(nRoll, 4)]}Barrel Roll`); pts += ROLL_PTS[Math.min(nRoll, 4)]; kinds++; }
-  let posed = false;
-  for (const p in A.poses) {
-    const t = A.poses[p];
-    if (t < 0.25) continue;
-    parts.push(POSE_NAMES[p]);
-    pts += POSE_PTS[p] + Math.round(Math.min(t, 1.5) * 400);
-    posed = true;
-  }
-  if (posed) kinds++;
-  const mult = [1, 1, 1.5, 2, 2.5][kinds];
-  const airPts = r.airTime > 0.6 ? Math.round(r.airTime * 80) : 0;
-  if (!parts.length && r.airTime > 1.3) { parts.push("Big Air"); pts += 250; }
-  return { parts, pts: Math.round(pts * mult) + (parts.length ? airPts : 0), mult };
+  const list = stuntList(A, final);
+  let pts = 0;
+  for (const s of list) pts += s.kind === "flip" ? FLIP_PTS[Math.min(s.n, 4)] : s.kind === "roll" ? ROLL_PTS[Math.min(s.n, 3)] : s.kind === "heli" ? HELI_PTS[Math.min(s.n, 3)] : DIVE_PTS;
+  const kinds = new Set(list.map((s) => s.kind)).size;
+  const mult = Math.round((1 + clamp((r.airTime - 0.8) * 0.25, 0, 0.6)) * (1 + 0.25 * Math.max(0, kinds - 1)) * 100) / 100;
+  const parts = list.map((s) => s.name);
+  if (!parts.length && r.airTime > 1.3) return { parts: ["Big Air"], pts: 250, mult: 1 };
+  return { parts, pts: Math.round(pts * mult), mult };
 }
 
 // Back on the water (or onto a ramp): judge the landing.
 function land(r, onRamp) {
   const A = r.air;
-  // Touching down still holding a stunt is a wipeout.
-  const posing = r.poseId !== "ride" && r.poseId !== "crash";
   r.grounded = true;
   r.poseId = "ride";
   const t = r.airTime;
@@ -2845,31 +2971,75 @@ function land(r, onRamp) {
   const vh = Math.hypot(r.vx, r.vz);
   const yawErr = vh > 3 ? Math.abs(wrapAngle(r.heading - Math.atan2(r.vx, r.vz))) : 0;
   const pe = wrapAngle(r.pitch), re = wrapAngle(r.roll);
-  const ok = re > -LAND_ROLL && re < LAND_ROLL && pe > LAND_PITCH[0] && pe < LAND_PITCH[1] && yawErr < LAND_YAW && !posing;
+  // A dive is meant to go in nose first.
+  const diving = A.dived && (A.cur?.kind === "dive" || A.done.at(-1)?.kind === "dive");
+  const ok = re > -LAND_ROLL && re < LAND_ROLL && pe > (diving ? -1.5 : LAND_PITCH[0]) && pe < LAND_PITCH[1] && yawErr < LAND_YAW;
   if (!onRamp) {
-    // The splash: spray, a ring of waves, and the noise.
     const k = Math.min(1, impact / 12);
     splash(r.x, r.y, r.z, Math.round(20 + 90 * k), 2 + 5 * k, r.vx, r.vz);
     if (impact > 3) ripSplash(r.x, r.z, 0.15 + 0.5 * k, 1.8);
     if (r.isPlayer && t > 0.35) sfx.land(0.4 + k);
   }
   if (!ok && t > 0.25) return crash(r);
-  // Land nose down a little: lose a little speed if you weren't lined up.
+  if (diving && !onRamp) {
+    // Under the water for a moment, then the hull pops back up.
+    r.subT = 0.85;
+    r.vy = Math.max(r.vy, -7);
+    splash(r.x, r.y, r.z, 120, 6, r.vx, r.vz);
+  } else if (r.vy < -2) r.vy *= 0.3;
   r.pitch = wrapAngle(r.pitch); r.roll = wrapAngle(r.roll); r.heading = wrapAngle(r.heading);
   const loss = 1 - 0.35 * (yawErr / LAND_YAW) ** 2;
   r.vx *= loss; r.vz *= loss;
-  if (r.vy < -2) r.vy *= 0.3;
   if (t < 0.3) return;
   const { parts, pts } = trickParts(r, true, A);
   if (!parts.length) return;
   r.trickScore += pts;
   if (r.isPlayer) {
-    const C = A.called;
-    const calledInAir = (C.spin > 0) + (C.flip > 0) + (C.roll > 0) + Object.keys(C.poses).length === parts.length;
+    const calledInAir = !parts.includes("Big Air") && parts.every((p, i) => A.called[i] != null);
     airTrickEnd("landed", pts, parts);
     announceTrick(parts, pts, calledInAir);
     sfx.trick();
   }
+}
+
+// --- Surface stunts ---------------------------------------------------------------------
+function surfaceStep(r, h, inp) {
+  const g = r.ges;
+  if (!r.surf) {
+    if (!inp.stunt || r.bot || inp.hold != null) return;
+    const k = surfaceGesture(g);
+    if (!k) return;
+    g.used = k.at;
+    r.surf = { kind: k.kind, t: 0, called: false };
+    return;
+  }
+  const S = r.surf;
+  S.t += h;
+  if (!S.called && S.t >= minSurf(S.kind)) {
+    S.called = true;
+    if (r.isPlayer) { airTrickAdd("surf", SURF_NAME[S.kind]); announceInAir(SURF_NAME[S.kind]); sfx.trick(); }
+  }
+  if (S.kind === "sault") { if (S.t >= SAULT_T) endSurface(r, true); return; }
+  const keep = inp.stunt && (S.kind === "back" || g.held.U);
+  if (!keep) endSurface(r, true);
+}
+const minSurf = (kind) => (kind === "hand" ? 1 : kind === "sault" ? SAULT_T : 0.8);
+function surfacePoints(S) {
+  if (S.t < minSurf(S.kind)) return 0;
+  const over = S.t - minSurf(S.kind);
+  if (S.kind === "hand") return Math.min(1500, Math.round(300 + 200 * over));
+  if (S.kind === "back") return Math.min(750, Math.round(400 + 120 * over));
+  if (S.kind === "stand") return Math.min(700, Math.round(400 + 100 * over));
+  return 550;
+}
+function endSurface(r, score) {
+  const S = r.surf;
+  if (!S) return;
+  r.surf = null;
+  const pts = score ? surfacePoints(S) : 0;
+  if (!pts) { if (r.isPlayer && S.called) airTrickEnd("lost"); return; }
+  r.trickScore += pts;
+  if (r.isPlayer) { airTrickEnd("landed", pts, [SURF_NAME[S.kind]]); announceTrick([SURF_NAME[S.kind]], pts, true); sfx.trick(); }
 }
 
 // --- Hops: hold jump to crouch and charge, let go to pop off the water ------------------
@@ -2880,7 +3050,6 @@ function handleHop(r, inp) {
     else if (r.jumpPrev && r.charge > 0) {
       r.vy = Math.max(r.vy, 0) + 3.2 + 4.3 * r.charge;
       r.pitchV += 1.5;
-      r.hopped = true;
       r.charge = 0;
       if (r.isPlayer) sfx.hop();
       ripAdd(r.x, r.z, -0.2, 0.5);
@@ -2893,7 +3062,8 @@ function handleHop(r, inp) {
 function crash(r) {
   if (r.crashT > 0) return;
   r.crashT = CRASH_T;
-  r.air = null; r.onRamp = null;
+  r.air = null; r.onRamp = null; r.subT = 0;
+  if (r.surf) endSurface(r, false);
   r.poseId = "crash";
   r.charge = 0;
   throwRider(r);
@@ -3147,23 +3317,25 @@ function botAir(r, inp) {
   const tLeft = (r.vy + Math.sqrt(Math.max(0, r.vy * r.vy + 2 * G * Math.max(0, below)))) / G;
   if (!b.plan) {
     b.plan = { kind: "none" };
-    if (tLeft > 0.9 && Math.random() < 0.35 + b.skill * 0.6) {
+    if (tLeft > 0.8 && Math.random() < 0.35 + b.skill * 0.6) {
+      // As many turns as fit, a little cautious: better bots go for more.
+      const turns = (rate) => Math.floor(((tLeft - 0.2) * rate) / (Math.PI * 2) * (0.75 + b.skill * 0.25));
       const opts = [];
-      if (tLeft > (Math.PI * 2) / SPIN_RATE + 0.25) opts.push("spin");
-      if (tLeft > (Math.PI * 2) / FLIP_RATE + 0.3 && b.skill > 0.55) opts.push("flip");
-      if (tLeft > (Math.PI * 2) / ROLL_RATE + 0.3 && b.skill > 0.45) opts.push("roll");
-      opts.push("pose");
-      const kind = pickOne(opts);
-      b.plan = { kind, dir: Math.random() < 0.5 ? -1 : 1, pose: pickOne(["nohands", "superman", "heel"]) };
+      if (turns(FLIP_RATE) >= 1) opts.push(["flip", Math.min(turns(FLIP_RATE), b.skill > 0.7 ? 3 : 1)]);
+      if (turns(ROLL_RATE) >= 1) opts.push(["roll", Math.min(turns(ROLL_RATE), b.skill > 0.6 ? 2 : 1)]);
+      if (turns(HELI_RATE) >= 1 && b.skill > 0.5) opts.push(["heli", 1]);
+      opts.push(["dive", 1]);
+      const [kind, n] = pickOne(opts);
+      b.plan = { kind, n, dir: Math.random() < 0.5 ? -1 : 1, started: false };
     }
   }
-  const P = b.plan, full = Math.PI * 2 - 0.12;
-  if (P.kind === "spin" && Math.abs(A.spin) < full) inp.steer = P.dir;
-  else if (P.kind === "flip" && Math.abs(A.flip) < full - 0.2) inp.down = true;
-  else if (P.kind === "roll" && Math.abs(A.roll) < full - 0.1) { inp.stunt = true; inp.steer = P.dir; }
-  else if (P.kind === "pose" && tLeft > 0.35) { inp.stunt = true; inp.up = P.pose === "superman"; inp.down = P.pose === "heel"; }
-  // Bots never hold a key across takeoff, so nothing is locked for them.
-  r.lock.steer = r.lock.up = r.lock.down = false;
+  const P = b.plan;
+  if (P.kind === "none") return inp;
+  if (!P.started) { P.started = true; inp.trick = { kind: P.kind, dir: P.dir }; inp.hold = true; return inp; }
+  const cur = A.cur;
+  if (!cur) inp.hold = false;
+  else if (cur.kind === "dive") inp.hold = tLeft > 0.12;
+  else inp.hold = Math.abs(cur.amt) < P.n * Math.PI * 2 - 0.25;
   return inp;
 }
 
@@ -3303,10 +3475,18 @@ function updateRider(r, dt) {
     ridePose.sx = 0.9 + (r.charge || 0) * 0.4;
     target = ridePose;
   }
+  if (r.poseId !== r.poseShown) { r.poseShown = r.poseId; r.poseT = 0; }
+  r.poseT = (r.poseT || 0) + dt;
   poseModel(m, target, dt);
+  // A somersault: up off the seat, over backwards, and back down onto your feet.
+  if (r.poseId === "sault" && m.rider.parent === m.body) {
+    const k = clamp((r.surf ? r.surf.t : r.poseT) / SAULT_T, 0, 1);
+    m.rider.position.y += Math.sin(k * Math.PI) * 1.1;
+    m.rider.rotation.x -= smooth(k) * Math.PI * 2;
+  }
   // Lean the rider into the turn, a little more than the hull.
   const steer = canControl(r) || r.remote ? r.inp?.steer || 0 : 0;
-  m.rider.rotation.z += (steer * 0.3 * (r.grounded ? 1 : 0) - m.rider.rotation.z) * (1 - Math.exp(-8 * dt));
+  m.rider.rotation.z += (steer * 0.3 * (r.grounded && r.poseId === "ride" ? 1 : 0) - m.rider.rotation.z) * (1 - Math.exp(-8 * dt));
 }
 
 let camYaw = 0, camY = 0;
@@ -3433,8 +3613,9 @@ function fmtRaceTime(t) {
 
 // The controls on the left: what each key does where you are now.
 const KEY_HINTS = {
-  water: { steer: "Steer", up: "Lean forward: a little faster", down: "Lean back: turn tighter", jump: "Hold & let go: hop", stunt: "In the air: stunts" },
-  air: { steer: "Spin", up: "Front flip", down: "Backflip", jump: "—", stunt: "Stunt · with ↑ ↓ ← →: more" },
+  water: { steer: "Steer", up: "Lean forward: a little faster", down: "Lean back: turn tighter", jump: "Hold & let go: hop", stunt: "Hold: ease off, for surface stunts" },
+  surf: { steer: "Clockwise sweep: ride backwards", up: "↓ then ↑: handstand · sweep ↺ then ↑: stand", down: "Sweep ↺ then ↓: somersault", jump: "—", stunt: "Let go to stop" },
+  air: { steer: "Tap one way, hold the other: barrel roll", up: "↑ then hold ↓: flip · ↓ then ↑: dive", down: "Hold longer: double, triple", jump: "—", stunt: "↑ with ← →, then hold ↓: helicopter" },
 };
 const keysEl = $("keys"), keysToggle = $("keys-toggle");
 const keyLines = Object.fromEntries([...keysEl.querySelectorAll("li")].map((li) => [li.dataset.k, li]));
@@ -3448,7 +3629,7 @@ function foldKeys(fold) {
 foldKeys(keysFolded);
 function updateKeys() {
   if (keysFolded) return;
-  const where = me.grounded ? "water" : "air";
+  const where = !me.grounded ? "air" : me.inp?.stunt || me.surf ? "surf" : "water";
   if (where !== keysWhere) {
     keysWhere = where;
     for (const [k, text] of Object.entries(KEY_HINTS[where])) keyLines[k].querySelector(".what").textContent = text;
@@ -3584,11 +3765,11 @@ function airTrickClear() {
 }
 function updateAirTrick() {
   if (!airLive) return;
-  if (me.grounded && !me.air) return; // scored (or lost) on landing
-  if (!me.air) return airTrickEnd("lost");
+  if (me.surf) { airVal.textContent = fmt(surfacePoints(me.surf)); airMult.textContent = ""; return; }
+  if (!me.air) return; // scored (or lost) on landing
   const t = trickParts(me, false);
   airVal.textContent = fmt(t.pts);
-  airMult.textContent = t.mult > 1 ? `COMBO ×${t.mult}` : "";
+  airMult.textContent = t.mult > 1 ? `×${t.mult}` : "";
 }
 
 let popupTimer = 0;
@@ -4364,6 +4545,7 @@ function frame(now) {
   if (boot) { const b = boot; boot = null; b.classList.add("done"); setTimeout(() => b.remove(), 500); }
   requestAnimationFrame(frame);
 }
-requestAnimationFrame(frame);</script>
+requestAnimationFrame(frame);
+</script>
 </body>
 </html>

@@ -21,5 +21,5 @@ Play them at https://rycole.com/browser-games/.
 | [Brick Breaker](src/brick-breaker/) | Bounce the ball off your paddle and smash every brick. |
 | [Sky Hop](src/sky-hop/) | Tap to flap through the gaps between the pillars. |
 | [Powder Run](src/powder-run/) | Snowboard down ten 3D courses, from a neon city at night and an icy gorge to a lava flow, a snowed-in mountain highway, a sleeping town at midnight, the face of Everest and the Moon, spinning and grabbing off kickers, cliffs and rooftops. |
-| [Riptide Run](src/riptide-run/) | Race jet skis round five 3D water courses, from a tropical lagoon and a harbour at sunset to big ocean swells, a night storm and an icy fjord, on a simulated sea where every wake is real. Clear buoy gates for power and launch off ramps and wave crests for flips, spins and stunts. |
+| [Riptide Run](src/riptide-run/) | Race jet skis round five 3D water courses, from a tropical lagoon and a harbour at sunset to big ocean swells, a night storm and an icy fjord, on a simulated sea where every wake is real. Clear buoy gates for power and launch off ramps and wave crests for flips, barrel rolls and dives. |
 | [Footbag Jam](src/footbag-jam/) | Keep the footbag in the air on an 8-bit beach with heads, knees, toes and back kicks. |
